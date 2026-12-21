@@ -205,3 +205,15 @@ test('visitor counting filters bots and counts unique humans per day', async () 
   assert.equal(botReason({ userAgent: UA.replace('Chrome', 'HeadlessChrome'), acceptLanguage: 'en' }), 'bot-user-agent');
   assert.equal(botReason({ userAgent: UA, acceptLanguage: 'en-GB' }), null);
 });
+
+test('visitor tracking ignores bursts above the per-visitor limit', async () => {
+  const w = await world();
+  for (let i = 0; i < 60; i += 1) {
+    const r = await w.call('POST', '/track', { body: { path: `/p${i}` } });
+    assert.equal(r.status, 204);
+  }
+  const blocked = await w.call('POST', '/track', { body: { path: '/overflow' } });
+  assert.equal(blocked.status, 204);
+  const stats = await w.call('GET', '/admin/analytics?days=7', { cookie: w.admin.cookie });
+  assert.equal(stats.body.totals.pageViews, 60);
+});

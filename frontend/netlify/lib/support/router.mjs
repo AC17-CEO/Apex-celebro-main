@@ -1,5 +1,6 @@
 // HTTP layer for the support portal: one handler for every /api/support/* route.
 // Runs as a Netlify Function in production and under scripts/support-dev-server.mjs locally.
+import crypto from 'node:crypto';
 import {
   COOKIE_NAME, PORTAL_ROLE, parseCookies, createSessionToken, readSessionToken, sessionCookie, clearCookie, safeEqual,
 } from './auth.mjs';
@@ -66,6 +67,12 @@ export function createHandler({ store, env = process.env, now = () => Date.now()
 
       if (route('POST', 'track')) {
         if (!secret) return new Response(null, { status: 204 });
+        const rlKey = `ratelimit/track/${crypto.createHash('sha256').update(reqInfo.ip || 'unknown').digest('hex')}`;
+        const rl = (await store.getJSON(rlKey)) || { count: 0, first: now() };
+        if (now() - rl.first > 10 * 60000) { rl.count = 0; rl.first = now(); }
+        if (rl.count >= 60) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+        rl.count += 1;
+        await store.setJSON(rlKey, rl);
         const body = await readJson(req);
         await recordPageView(store, {
           ip: reqInfo.ip, country: reqInfo.country, secret, now: now(),
