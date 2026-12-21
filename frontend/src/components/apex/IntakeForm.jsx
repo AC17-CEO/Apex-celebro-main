@@ -4,6 +4,7 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Checkbox } from '../ui/checkbox';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
+import PolicyAcceptance from './PolicyAcceptance';
 
 const BOTTLENECKS = [
   'High volume of emails/messages',
@@ -27,6 +28,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
   const [pkg, setPkg] = useState(initialPackage);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [acceptedPolicies, setAcceptedPolicies] = useState(false);
 
   useEffect(() => { if (initialPackage) setPkg(initialPackage); }, [initialPackage]);
 
@@ -42,6 +44,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
     if (bottlenecks.length === 0 && !form.otherBottleneck.trim()) e.bottlenecks = 'Select at least one option';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = 'Enter a valid email address';
     if (!form.phone.trim()) e.phone = 'A contact phone number is required';
+    if (!acceptedPolicies) e.acceptedPolicies = 'Please read and accept the Terms of Service and Privacy Policy';
     return e;
   };
 
@@ -49,7 +52,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
     ev.preventDefault();
     const e = validate();
     if (Object.keys(e).length) { setErrors(e); return; }
-    const payload = { ...form, bottlenecks, package: pkg, submittedAt: new Date().toISOString() };
+    const payload = { ...form, bottlenecks, package: pkg, acceptedPolicies: true, submittedAt: new Date().toISOString() };
     try {
       const prev = JSON.parse(localStorage.getItem('apex_leads') || '[]');
       localStorage.setItem('apex_leads', JSON.stringify([payload, ...prev]));
@@ -139,6 +142,13 @@ const IntakeForm = ({ initialPackage = '' }) => {
           {errors.phone && <p className="text-sm text-red-600">{errors.phone}</p>}
         </div>
       </div>
+
+      <PolicyAcceptance
+        id="intake-accept-policies"
+        checked={acceptedPolicies}
+        onChange={(v) => { setAcceptedPolicies(v); if (errors.acceptedPolicies) setErrors((e) => ({ ...e, acceptedPolicies: '' })); }}
+        error={errors.acceptedPolicies}
+      />
 
       <button type="submit" className="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full py-4 font-bold text-lg transition-colors duration-300 group" data-testid="intake-submit">
         Request My Consultation

@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import Footer from './Footer';
 
 const LegalShell = ({ title, updated, children }) => {
   const navigate = useNavigate();
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white flex flex-col">
       <div className="border-b border-black/8">
         <div className="container mx-auto px-6 py-5 flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2.5 select-none">
@@ -18,11 +19,12 @@ const LegalShell = ({ title, updated, children }) => {
           </button>
         </div>
       </div>
-      <div className="container mx-auto px-6 max-w-3xl py-16">
+      <div className="container mx-auto px-6 max-w-3xl py-16 flex-grow">
         <h1 className="font-display font-bold text-4xl lg:text-5xl text-ink mb-3">{title}</h1>
         <p className="text-ink/50 mb-12">Last updated: {updated}</p>
         <div className="space-y-8 text-ink/70 leading-relaxed">{children}</div>
       </div>
+      <Footer />
     </div>
   );
 };

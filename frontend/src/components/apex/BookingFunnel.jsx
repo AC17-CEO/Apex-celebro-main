@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   X, ArrowLeft, ArrowRight, Check, CheckCircle2, User,
   ShoppingBag, Briefcase, Megaphone, Code2, Building2, HeartPulse,
   Inbox, Keyboard, FileText, UserPlus, BarChart3, Headphones,
 } from 'lucide-react';
+import PolicyAcceptance from './PolicyAcceptance';
 
 // Single-choice steps auto-advance on click; multi-choice steps need "Continue".
 const steps = [
@@ -68,6 +69,7 @@ const buildCalendlyUrl = (base, a, d) => {
     `Admin hours/week: ${a.hours}`,
     `Timeline: ${a.timeline}`,
     d.note ? `Notes: ${d.note}` : null,
+    d.acceptedPolicies ? 'Accepted Terms of Service and Privacy Policy: yes' : null,
   ].filter(Boolean).join('\n');
 
   const p = new URLSearchParams({
@@ -114,15 +116,17 @@ const BookingFunnel = ({ open, onClose, session }) => {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [answers, setAnswers] = useState({});
-  const [details, setDetails] = useState({ name: '', email: '', company: '', note: '' });
+  const [details, setDetails] = useState({ name: '', email: '', company: '', note: '', acceptedPolicies: false });
   const [showCalendar, setShowCalendar] = useState(false);
   const [booked, setBooked] = useState(false);
+  const scheduleSent = useRef(false);
 
   // Reset whenever the funnel is (re)opened
   useEffect(() => {
     if (open) {
       setStep(0); setDir(1); setAnswers({}); setShowCalendar(false); setBooked(false);
-      setDetails({ name: '', email: '', company: '', note: '' });
+      scheduleSent.current = false;
+      setDetails({ name: '', email: '', company: '', note: '', acceptedPolicies: false });
     }
   }, [open]);
 
@@ -158,7 +162,13 @@ const BookingFunnel = ({ open, onClose, session }) => {
   };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email);
-  const detailsOk = details.name.trim().length > 1 && emailOk;
+  const detailsOk = details.name.trim().length > 1 && emailOk && details.acceptedPolicies;
+
+  useEffect(() => {
+    if (!booked || scheduleSent.current) return;
+    scheduleSent.current = true;
+    if (window.fbq) window.fbq('track', 'Schedule');
+  }, [booked]);
 
   const calendlyUrl = useMemo(
     () => (showCalendar && session ? buildCalendlyUrl(session.url, answers, details) : ''),
@@ -269,6 +279,11 @@ const BookingFunnel = ({ open, onClose, session }) => {
                             value={details.note}
                             onChange={(e) => setDetails((d) => ({ ...d, note: e.target.value }))}
                             className="w-full rounded-2xl border-2 border-black/8 focus:border-brand outline-none px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/40 resize-none transition-colors"
+                          />
+                          <PolicyAcceptance
+                            id="funnel-accept-policies"
+                            checked={details.acceptedPolicies}
+                            onChange={(v) => setDetails((d) => ({ ...d, acceptedPolicies: v }))}
                           />
                         </div>
                       )}
