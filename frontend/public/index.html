@@ -4,7 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#021048" />
-        <meta name="description" content="APEX CEREBRO sets up simple AI tools and automations that take repetitive admin off your plate, for freelancers, small businesses and growing companies. Book a call." />
+        <meta name="description" content="APEX CEREBRO sets up simple AI tools and automations that take repetitive admin off your plate, for freelancers, businesses and growing companies. Book a call." />
         <link rel="icon" type="image/png" sizes="512x512" href="%PUBLIC_URL%/favicon.png" />
         <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +28,21 @@
     </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
+        <!-- Hidden static copy so Netlify can detect the React intake form at build time. -->
+        <form name="consultation-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+            <input type="hidden" name="form-name" value="consultation-intake" />
+            <input type="hidden" name="subject" value="New consultation intake from the website" />
+            <input name="bot-field" />
+            <input name="companyName" />
+            <input name="website" />
+            <input name="decisionMaker" />
+            <input name="bottlenecks" />
+            <input name="otherBottleneck" />
+            <input name="hours" />
+            <input name="package" />
+            <input name="email" type="email" />
+            <input name="phone" />
+        </form>
         <div id="root"></div>
     </body>
 </html>

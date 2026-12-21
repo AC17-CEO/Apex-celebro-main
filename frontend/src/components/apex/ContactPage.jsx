@@ -111,7 +111,8 @@ const ContactPage = () => {
       <section id="intake-form-section" className="scroll-mt-24 bg-[#F4F6FB] py-16 lg:py-24 relative z-10">
         <div className="max-w-2xl mx-auto text-center mb-10 px-6">
           <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">Or send the details</span>
-          <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Not ready to book? Tell us more.</h2>
+          <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Not ready to book a paid session?</h2>
+          <p className="text-ink/60 mt-3 leading-relaxed">Send us your details below—we&rsquo;ll review your workflow and reply with next steps within 1 business day.</p>
         </div>
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Sidebar */}

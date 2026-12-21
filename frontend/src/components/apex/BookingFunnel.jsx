@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   X, ArrowLeft, ArrowRight, Check, CheckCircle2, User,
   ShoppingBag, Briefcase, Megaphone, Code2, Building2, HeartPulse,
   Inbox, Keyboard, FileText, UserPlus, BarChart3, Headphones,
 } from 'lucide-react';
+import { trackMetaLead } from '../../lib/metaPixel';
 
 // Single-choice steps auto-advance on click; multi-choice steps need "Continue".
 const steps = [
@@ -117,12 +118,14 @@ const BookingFunnel = ({ open, onClose, session }) => {
   const [details, setDetails] = useState({ name: '', email: '', company: '', note: '' });
   const [showCalendar, setShowCalendar] = useState(false);
   const [booked, setBooked] = useState(false);
+  const leadTracked = useRef(false);
 
   // Reset whenever the funnel is (re)opened
   useEffect(() => {
     if (open) {
       setStep(0); setDir(1); setAnswers({}); setShowCalendar(false); setBooked(false);
       setDetails({ name: '', email: '', company: '', note: '' });
+      leadTracked.current = false;
     }
   }, [open]);
 
@@ -132,7 +135,18 @@ const BookingFunnel = ({ open, onClose, session }) => {
     document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     const onMsg = (e) => {
-      if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') setBooked(true);
+      if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') {
+        setBooked(true);
+        if (!leadTracked.current) {
+          leadTracked.current = true;
+          const value = Number(String(session?.price || '').replace(/[^0-9.]/g, ''));
+          trackMetaLead({
+            content_name: session?.title || 'Paid consultation booking',
+            content_category: 'booking',
+            ...(Number.isFinite(value) && value > 0 ? { value, currency: 'GBP' } : {}),
+          });
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('message', onMsg);
@@ -141,7 +155,7 @@ const BookingFunnel = ({ open, onClose, session }) => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('message', onMsg);
     };
-  }, [open, onClose]);
+  }, [open, onClose, session]);
 
   const current = steps[step];
   const go = (to) => { setDir(to > step ? 1 : -1); setStep(to); };

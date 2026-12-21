@@ -10,6 +10,7 @@ import FAQPage from './components/apex/FAQPage';
 import PrivacyPage from './components/apex/PrivacyPage';
 import TermsPage from './components/apex/TermsPage';
 import VisitorTracker from './components/support/VisitorTracker';
+import MetaPixelTracker from './components/apex/MetaPixelTracker';
 
 // The support portal is loaded on demand so it doesn't slow down the marketing pages.
 const SupportHome = lazy(() => import('./components/support/SupportHome'));
@@ -23,6 +24,7 @@ function App() {
     <div className="antialiased text-ink bg-white">
       <Router>
         <VisitorTracker />
+        <MetaPixelTracker />
         <Suspense fallback={<div className="min-h-screen bg-ink" />}>
         <Routes>
           <Route path="/" element={<Home />} />
