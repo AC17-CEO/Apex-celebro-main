@@ -97,7 +97,7 @@ export function createHandler({ store, env = process.env, now = () => Date.now()
       if (route('GET', 'auth', 'me')) return json(200, { user: publicUser(me) || null });
       if (route('POST', 'auth', 'signup')) {
         const b = await readJson(req);
-        return signIn(await support.signUpClient({ email: b.email, name: b.name, password: b.password, company: b.company }, reqInfo), 201);
+        return signIn(await support.signUpClient({ email: b.email, name: b.name, password: b.password, company: b.company, acceptedPolicies: b.acceptedPolicies === true }, reqInfo), 201);
       }
       if (route('POST', 'auth', 'login')) {
         const b = await readJson(req);

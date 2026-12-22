@@ -6,6 +6,7 @@ import Footer from '../apex/Footer';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { api } from './api';
+import PolicyAcceptance from '../apex/PolicyAcceptance';
 
 export const inputCls = 'h-12 rounded-xl border-black/12 bg-white text-ink placeholder:text-ink/35 focus-visible:ring-brand-600 focus-visible:ring-2';
 export const selectCls = 'h-12 w-full rounded-xl border border-black/12 bg-white px-3.5 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-600';
@@ -133,7 +134,7 @@ export const PortalShell = ({ eyebrow, title, subtitle, user, onSignOut, actions
 // Sign-in (and, for clients, sign-up) card used by each of the three portals.
 export const AuthPanel = ({ portal, allowSignup, onSignedIn, title, blurb }) => {
   const [mode, setMode] = useState('signin');
-  const [form, setForm] = useState({ email: '', password: '', name: '', company: '' });
+  const [form, setForm] = useState({ email: '', password: '', name: '', company: '', acceptedPolicies: false });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -141,10 +142,14 @@ export const AuthPanel = ({ portal, allowSignup, onSignedIn, title, blurb }) => 
   const submit = async (e) => {
     e.preventDefault();
     setError('');
+    if (mode === 'signup' && !form.acceptedPolicies) {
+      setError('Please read and accept the Terms of Service and Privacy Policy.');
+      return;
+    }
     setBusy(true);
     try {
       const out = mode === 'signup'
-        ? await api('/auth/signup', { method: 'POST', body: form })
+        ? await api('/auth/signup', { method: 'POST', body: { email: form.email, password: form.password, name: form.name, company: form.company, acceptedPolicies: true } })
         : await api('/auth/login', { method: 'POST', body: { email: form.email, password: form.password, portal } });
       onSignedIn(out.user);
     } catch (err) {
@@ -178,6 +183,13 @@ export const AuthPanel = ({ portal, allowSignup, onSignedIn, title, blurb }) => 
         <Field label="Password" required hint={mode === 'signup' ? 'At least 10 characters, with letters and numbers.' : undefined}>
           <Input type="password" value={form.password} onChange={set('password')} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} className={inputCls} data-testid="auth-password" />
         </Field>
+        {mode === 'signup' && (
+          <PolicyAcceptance
+            id="signup-accept-policies"
+            checked={form.acceptedPolicies}
+            onChange={(v) => setForm((f) => ({ ...f, acceptedPolicies: v }))}
+          />
+        )}
         <ErrorNote>{error}</ErrorNote>
         <button type="submit" disabled={busy} className={`${primaryBtn} w-full py-3.5 text-[15px]`} data-testid="auth-submit">
           {busy ? <Loader2 size={17} className="animate-spin" /> : null}

@@ -108,7 +108,11 @@ export function createSupport({ store, now = () => Date.now() }) {
   }
 
   async function signUpClient(input, req = {}) {
+    if (input.acceptedPolicies !== true) bad('Please read and accept the Terms of Service and Privacy Policy.');
     const user = await createUser({ ...input, role: 'client' });
+    user.acceptedPolicies = true;
+    user.acceptedPoliciesAt = iso(now());
+    await store.setJSON(`users/${user.id}`, user);
     await log(user, 'auth.signup', { target: user.email, ...req });
     return user;
   }

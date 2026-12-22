@@ -5,6 +5,7 @@ import { Label } from '../ui/label';
 import { Checkbox } from '../ui/checkbox';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
 import { trackMetaLead } from '../../lib/metaPixel';
+import PolicyAcceptance from './PolicyAcceptance';
 
 const BOTTLENECKS = [
   'High volume of emails/messages',
@@ -35,6 +36,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
   const [submitError, setSubmitError] = useState('');
   const [botField, setBotField] = useState('');
   const submittedRef = useRef(false);
+  const [acceptedPolicies, setAcceptedPolicies] = useState(false);
 
   useEffect(() => { if (initialPackage) setPkg(initialPackage); }, [initialPackage]);
 
@@ -50,6 +52,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
     if (bottlenecks.length === 0 && !form.otherBottleneck.trim()) e.bottlenecks = 'Select at least one option';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = 'Enter a valid email address';
     if (!form.phone.trim()) e.phone = 'A contact phone number is required';
+    if (!acceptedPolicies) e.acceptedPolicies = 'Please read and accept the Terms of Service and Privacy Policy.';
     return e;
   };
 
@@ -60,7 +63,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
     if (Object.keys(e).length) { setErrors(e); return; }
     if (botField) return;
 
-    const payload = { ...form, bottlenecks, package: pkg, submittedAt: new Date().toISOString() };
+    const payload = { ...form, bottlenecks, package: pkg, acceptedPolicies: true, submittedAt: new Date().toISOString() };
     try {
       const prev = JSON.parse(localStorage.getItem('apex_leads') || '[]');
       localStorage.setItem('apex_leads', JSON.stringify([payload, ...prev]));
@@ -86,6 +89,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
           package: pkg,
           email: form.email.trim(),
           phone: form.phone.trim(),
+          acceptedPolicies: acceptedPolicies ? 'yes' : 'no',
         }),
       });
       if (!res.ok) throw new Error(`Form submission failed (${res.status})`);
@@ -193,6 +197,13 @@ const IntakeForm = ({ initialPackage = '' }) => {
           {errors.phone && <p className="text-sm text-red-600">{errors.phone}</p>}
         </div>
       </div>
+
+      <PolicyAcceptance
+        id="intake-accept-policies"
+        checked={acceptedPolicies}
+        onChange={(v) => { setAcceptedPolicies(v); if (errors.acceptedPolicies) setErrors((e) => ({ ...e, acceptedPolicies: '' })); }}
+        error={errors.acceptedPolicies}
+      />
 
       {submitError && <p className="text-sm text-red-600 text-center" data-testid="intake-error">{submitError}</p>}
 

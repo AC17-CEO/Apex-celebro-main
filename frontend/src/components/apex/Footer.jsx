@@ -55,9 +55,10 @@ const Footer = () => {
 
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/40 gap-3">
           <p>&copy; {new Date().getFullYear()} APEX CEREBRO. All rights reserved.</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             <button onClick={() => navigate('/privacy')} className="hover:text-white transition-colors">Privacy Policy</button>
             <button onClick={() => navigate('/terms')} className="hover:text-white transition-colors">Terms</button>
+            <a href="#" data-cookie-settings className="hover:text-white transition-colors">Cookie settings</a>
             <button onClick={() => navigate('/support')} className="hover:text-white transition-colors">Support</button>
           </div>
         </div>

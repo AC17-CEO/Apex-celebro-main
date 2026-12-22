@@ -38,12 +38,20 @@ async function world() {
   };
   const agentA = await mk('a@apex.test', 'Agent A');
   const agentB = await mk('b@apex.test', 'Agent B');
-  const alice = await h.call('POST', '/auth/signup', { body: { email: 'alice@client.test', name: 'Alice', password: PASS } });
-  const bob = await h.call('POST', '/auth/signup', { body: { email: 'bob@client.test', name: 'Bob', password: PASS } });
+  const alice = await h.call('POST', '/auth/signup', { body: { email: 'alice@client.test', name: 'Alice', password: PASS, acceptedPolicies: true } });
+  const bob = await h.call('POST', '/auth/signup', { body: { email: 'bob@client.test', name: 'Bob', password: PASS, acceptedPolicies: true } });
   const t = await h.call('POST', '/tickets', { cookie: alice.cookie, body: { subject: 'Invoice bot broken', category: 'Technical issue', priority: 'high', description: 'It stopped sending invoices this morning.' } });
   assert.equal(t.status, 201);
   return { ...h, admin, agentA, agentB, alice, bob, ticketId: t.body.ticket.id };
 }
+
+test('client signup requires accepting the terms and privacy policy', async () => {
+  const h = harness();
+  const denied = await h.call('POST', '/auth/signup', { body: { email: 'cara@client.test', name: 'Cara', password: PASS } });
+  assert.equal(denied.status, 400);
+  const ok = await h.call('POST', '/auth/signup', { body: { email: 'cara@client.test', name: 'Cara', password: PASS, acceptedPolicies: true } });
+  assert.equal(ok.status, 201);
+});
 
 test('setup token is required and setup only works once', async () => {
   const h = harness();
