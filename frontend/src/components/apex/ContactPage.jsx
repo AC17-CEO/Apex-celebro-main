@@ -93,14 +93,24 @@ const ContactPage = () => {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    onClick={() => setFunnelSession({ title: b.duration, price: b.price, url: b.url })}
-                    className={`mt-7 w-full flex items-center justify-center gap-2 rounded-full py-3.5 font-bold text-[15px] group transition-all duration-300 ${b.highlight ? 'bg-brand-600 hover:bg-brand-700 text-white' : 'border border-brand-600/50 text-brand-600 hover:bg-brand-600 hover:text-white'}`}
+                  <a
+                    href={b.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-calendly-booking=""
+                    data-booking-name={b.duration}
+                    data-booking-value={b.price.replace(/[^0-9]/g, '')}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      setFunnelSession({ title: b.duration, price: b.price, url: b.url });
+                    }}
+                    className={`mt-7 w-full flex items-center justify-center gap-2 rounded-full py-3.5 font-bold text-[15px] no-underline group transition-all duration-300 ${b.highlight ? 'bg-brand-600 hover:bg-brand-700 text-white' : 'border border-brand-600/50 text-brand-600 hover:bg-brand-600 hover:text-white'}`}
                     data-testid={`booking-cta-${b.price.replace(/[^0-9]/g, '')}`}
                   >
                     Book this session
                     <ArrowRight size={17} className="transition-transform group-hover:translate-x-1 duration-300" />
-                  </button>
+                  </a>
                 </div>
               );
             })}
