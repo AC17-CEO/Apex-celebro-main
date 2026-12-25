@@ -26,7 +26,7 @@ const PolicyAcceptance = ({ id, checked, onChange, error, includeConsultationTer
           <>
             {', the '}
             <a href="/consultation-terms" {...linkProps}>Consultation Terms and Conditions</a>
-            {' and '}
+            {' and the '}
           </>
         ) : (
           <>{' '}and{' '}</>
