@@ -51,6 +51,7 @@ const TermsPage = () => (
     <Section heading="Contact">
       <p>Questions about these terms? Email <a href="mailto:ceo@apexcerebro.co.uk" className="text-brand-600 font-semibold">ceo@apexcerebro.co.uk</a>.</p>
     </Section>
+    <p>For paid consultations, see the <a href="/consultation-terms" className="text-brand-600 font-semibold">Apex Cerebro Consultation Terms and Conditions</a>.</p>
   </LegalShell>
 );
 
