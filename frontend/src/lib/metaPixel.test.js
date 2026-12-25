@@ -1,16 +1,27 @@
-import { trackMetaEvent, trackMetaLead, trackMetaPageView } from './metaPixel';
+import {
+  attachCalendlyBookingClickTracking,
+  getCalendlyBookingMeta,
+  isCalendlyBookingUrl,
+  resetCalendlyBookingClickTrackingForTests,
+  trackMetaBookingClick,
+  trackMetaEvent,
+  trackMetaLead,
+  trackMetaPageView,
+} from './metaPixel';
 
 describe('metaPixel helpers', () => {
   const originalFbq = window.fbq;
 
   afterEach(() => {
     window.fbq = originalFbq;
+    resetCalendlyBookingClickTrackingForTests();
   });
 
   test('no-ops when fbq is missing', () => {
     delete window.fbq;
     expect(trackMetaLead({ content_name: 'Consultation intake' })).toBe(false);
     expect(trackMetaPageView()).toBe(false);
+    expect(trackMetaBookingClick({ content_name: '45-Minute Consultation', value: 120 })).toBe(false);
   });
 
   test('tracks Lead with params when fbq is present', () => {
@@ -23,5 +34,169 @@ describe('metaPixel helpers', () => {
     window.fbq = jest.fn();
     expect(trackMetaEvent('PageView')).toBe(true);
     expect(window.fbq).toHaveBeenCalledWith('track', 'PageView');
+  });
+
+  test('stays quiet when fbq throws', () => {
+    window.fbq = jest.fn(() => {
+      throw new Error('blocked');
+    });
+    expect(trackMetaLead({ content_name: 'Consultation intake' })).toBe(false);
+  });
+});
+
+describe('Calendly booking click tracking', () => {
+  const originalFbq = window.fbq;
+  let detach = () => {};
+
+  beforeEach(() => {
+    resetCalendlyBookingClickTrackingForTests();
+    document.body.innerHTML = '';
+  });
+
+  afterEach(() => {
+    detach();
+    detach = () => {};
+    window.fbq = originalFbq;
+    document.body.innerHTML = '';
+    resetCalendlyBookingClickTrackingForTests();
+    jest.useRealTimers();
+  });
+
+  test('maps the two paid Calendly sessions to labels and GBP values', () => {
+    expect(isCalendlyBookingUrl('https://calendly.com/ceo-apexcerebro/30min')).toBe(true);
+    expect(isCalendlyBookingUrl('https://example.com/contact')).toBe(false);
+    expect(getCalendlyBookingMeta('https://calendly.com/ceo-apexcerebro/30min')).toEqual({
+      content_name: '45-Minute Consultation',
+      value: 120,
+      currency: 'GBP',
+    });
+    expect(getCalendlyBookingMeta('https://calendly.com/ceo-apexcerebro/90-minute-meeting')).toEqual({
+      content_name: '90-Minute Strategy Session',
+      value: 250,
+      currency: 'GBP',
+    });
+  });
+
+  test('fires Schedule and Lead once for a booking click', () => {
+    window.fbq = jest.fn();
+    expect(trackMetaBookingClick({ content_name: '45-Minute Consultation', value: 120, currency: 'GBP' })).toBe(true);
+    expect(window.fbq).toHaveBeenNthCalledWith(1, 'track', 'Schedule', {
+      content_name: '45-Minute Consultation',
+      value: 120,
+      currency: 'GBP',
+    });
+    expect(window.fbq).toHaveBeenNthCalledWith(2, 'track', 'Lead', {
+      content_name: '45-Minute Consultation',
+      content_category: 'booking_click',
+    });
+  });
+
+  test('attaches to Calendly links and marked booking CTAs', () => {
+    window.fbq = jest.fn();
+    document.body.innerHTML = `
+      <a id="consult" href="https://calendly.com/ceo-apexcerebro/30min" target="_blank" rel="noopener noreferrer">Book 45</a>
+      <a id="strategy" href="https://calendly.com/ceo-apexcerebro/90-minute-meeting" target="_blank" rel="noopener noreferrer"><span>Book 90</span></a>
+      <button id="cta" data-calendly-booking data-calendly-url="https://calendly.com/ceo-apexcerebro/30min" data-booking-name="45-Minute Consultation" data-booking-value="120">Book this session</button>
+      <a id="other" href="https://apexcerebro.co.uk/contact">Contact</a>
+    `;
+    detach = attachCalendlyBookingClickTracking();
+
+    document.getElementById('consult').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    document.getElementById('strategy').querySelector('span').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    document.getElementById('cta').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    document.getElementById('other').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+
+    expect(window.fbq).toHaveBeenCalledTimes(6);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
+      content_name: '45-Minute Consultation',
+      value: 120,
+      currency: 'GBP',
+    });
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', {
+      content_name: '45-Minute Consultation',
+      content_category: 'booking_click',
+    });
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
+      content_name: '90-Minute Strategy Session',
+      value: 250,
+      currency: 'GBP',
+    });
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', {
+      content_name: '90-Minute Strategy Session',
+      content_category: 'booking_click',
+    });
+  });
+
+  test('does not double-fire Schedule or Lead for one click', () => {
+    window.fbq = jest.fn();
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min" target="_blank">Book</a>';
+    detach = attachCalendlyBookingClickTracking();
+    attachCalendlyBookingClickTracking();
+
+    const link = document.getElementById('consult');
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+
+    expect(window.fbq).toHaveBeenCalledTimes(2);
+  });
+
+  test('tracks middle-click without blocking the new tab', () => {
+    window.fbq = jest.fn();
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min">Book</a>';
+    detach = attachCalendlyBookingClickTracking();
+
+    const event = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
+    document.getElementById('consult').dispatchEvent(event);
+
+    expect(window.fbq).toHaveBeenCalledTimes(2);
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  test('lets booking links work when fbq is missing', () => {
+    delete window.fbq;
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min">Book</a>';
+    detach = attachCalendlyBookingClickTracking();
+
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    document.getElementById('consult').dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  test('gives a same-tab Calendly link a short pixel delay', () => {
+    jest.useFakeTimers();
+    window.fbq = jest.fn();
+    const assign = jest.fn();
+    const originalLocation = window.location;
+    delete window.location;
+    window.location = { ...originalLocation, assign, origin: originalLocation.origin };
+
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min">Book</a>';
+    detach = attachCalendlyBookingClickTracking();
+
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    document.getElementById('consult').dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(assign).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(180);
+    expect(assign).toHaveBeenCalledWith('https://calendly.com/ceo-apexcerebro/30min');
+
+    window.location = originalLocation;
+  });
+
+  test('does not delay target=_blank or modified clicks', () => {
+    window.fbq = jest.fn();
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min" target="_blank">Book</a>';
+    detach = attachCalendlyBookingClickTracking();
+
+    const blankEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    document.getElementById('consult').dispatchEvent(blankEvent);
+    expect(blankEvent.defaultPrevented).toBe(false);
+
+    resetCalendlyBookingClickTrackingForTests();
+    const metaEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, metaKey: true });
+    document.getElementById('consult').dispatchEvent(metaEvent);
+    expect(metaEvent.defaultPrevented).toBe(false);
   });
 });
