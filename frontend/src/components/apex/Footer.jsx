@@ -58,6 +58,7 @@ const Footer = () => {
           <div className="flex flex-wrap justify-center gap-6">
             <button onClick={() => navigate('/privacy')} className="hover:text-white transition-colors">Privacy Policy</button>
             <button onClick={() => navigate('/terms')} className="hover:text-white transition-colors">Terms</button>
+            <button onClick={() => navigate('/consultation-terms')} className="hover:text-white transition-colors">Consultation Terms</button>
             <a href="#" data-cookie-settings className="hover:text-white transition-colors">Cookie settings</a>
             <button onClick={() => navigate('/support')} className="hover:text-white transition-colors">Support</button>
           </div>

@@ -70,7 +70,7 @@ const buildCalendlyUrl = (base, a, d) => {
     `Admin hours/week: ${a.hours}`,
     `Timeline: ${a.timeline}`,
     d.note ? `Notes: ${d.note}` : null,
-    d.acceptedPolicies ? 'Accepted Terms of Service and Privacy Policy: yes' : null,
+    d.acceptedPolicies ? 'Accepted Terms of Service, Consultation Terms and Conditions and Privacy Policy: yes' : null,
   ].filter(Boolean).join('\n');
 
   const p = new URLSearchParams({
@@ -298,6 +298,7 @@ const BookingFunnel = ({ open, onClose, session }) => {
                             id="funnel-accept-policies"
                             checked={details.acceptedPolicies}
                             onChange={(v) => setDetails((d) => ({ ...d, acceptedPolicies: v }))}
+                            includeConsultationTerms
                           />
                         </div>
                       )}
