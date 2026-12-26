@@ -160,7 +160,7 @@ const HeroVideoSlider = () => {
 
   return (
     <div
-      className="w-full max-w-[338px] sm:max-w-[368px] lg:max-w-[388px] xl:max-w-[418px] scroll-mt-28 outline-none"
+      className="w-full max-w-[348px] sm:max-w-[412px] lg:max-w-[500px] xl:max-w-[540px] scroll-mt-28 outline-none"
       id="hero-video"
       tabIndex={0}
       onKeyDown={onKeyDown}
@@ -169,9 +169,9 @@ const HeroVideoSlider = () => {
       aria-label="APEX CEREBRO showcase"
       data-testid="hero-video-slider"
     >
-      <div className="relative px-11">
-        <div className="glossy-border relative mx-auto w-[250px] rounded-[28px] p-[3px] sm:w-[280px] lg:w-[300px] xl:w-[330px]">
-          <div className="relative overflow-hidden rounded-[25px] bg-ink">
+      <div className="relative px-9 sm:px-11">
+        <div className="glossy-border relative mx-auto w-[min(100%,270px)] rounded-[28px] p-[3px] sm:w-[324px] lg:w-[412px] xl:w-[452px]">
+          <div className="relative overflow-hidden rounded-[25px] bg-[#030d3a]">
             <div
               ref={emblaRef}
               className="overflow-hidden"
@@ -185,66 +185,45 @@ const HeroVideoSlider = () => {
                     return (
                       <div
                         key={slide.id}
-                        className="relative aspect-[9/16] min-w-0 shrink-0 grow-0 basis-full cursor-pointer"
+                        className="relative aspect-square min-h-0 min-w-0 shrink-0 grow-0 basis-full overflow-hidden cursor-pointer"
                         onClick={isActive ? togglePlay : undefined}
                         data-testid="hero-slide-1"
                         aria-hidden={!isActive}
                       >
-                        <video
-                          ref={videoRef}
-                          src={slide.src}
-                          poster={slide.poster}
-                          playsInline
-                          preload="metadata"
-                          muted={muted}
-                          className="h-full w-full bg-ink object-contain"
-                          aria-label={slide.label}
-                        />
+                        <div className="absolute inset-0 bg-[#030d3a]" />
+                        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-8%,rgba(168,197,255,0.26),transparent_58%)]" />
+                        <div className="absolute -left-8 top-10 h-28 w-28 rounded-full bg-[#5B8CFF]/25 blur-[42px]" />
+                        <div className="absolute -right-6 bottom-16 h-28 w-28 rounded-full bg-[#0000FF]/20 blur-[46px]" />
 
-                        {!started && (
-                          <img
-                            src={slide.poster}
-                            alt=""
-                            className="pointer-events-none absolute inset-0 h-full w-full object-contain"
-                          />
-                        )}
+                        <div className="absolute inset-0 flex items-center justify-center px-3 py-3">
+                          <div className="relative flex h-full items-center justify-center">
+                            <video
+                              ref={videoRef}
+                              src={slide.src}
+                              poster={slide.poster}
+                              playsInline
+                              preload="metadata"
+                              muted={muted}
+                              className="h-full w-auto max-w-full rounded-[16px] bg-[#030d3a] object-contain shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+                              style={{ aspectRatio: '9 / 16' }}
+                              aria-label={slide.label}
+                            />
+
+                            {!started && (
+                              <img
+                                src={slide.poster}
+                                alt=""
+                                className="pointer-events-none absolute inset-0 h-full w-full rounded-[16px] object-contain"
+                              />
+                            )}
+                          </div>
+                        </div>
 
                         {isActive && !playing && (
-                          <div className="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-ink/35 via-transparent to-transparent pb-24">
-                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-ink shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
-                              <Play size={26} className="ml-0.5" fill="currentColor" />
+                          <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-[18%]">
+                            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink shadow-[0_12px_40px_rgba(0,0,0,0.35)] sm:h-16 sm:w-16">
+                              <Play size={24} className="ml-0.5" fill="currentColor" />
                             </span>
-                          </div>
-                        )}
-
-                        {isActive && (
-                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent p-3">
-                            <button
-                              type="button"
-                              onClick={seek}
-                              className="mb-3 block h-1.5 w-full overflow-hidden rounded-full bg-white/25"
-                              aria-label="Seek video"
-                            >
-                              <span className="block h-full rounded-full bg-white" style={{ width: `${progress * 100}%` }} />
-                            </button>
-                            <div className="flex items-center justify-between">
-                              <button
-                                type="button"
-                                onClick={(event) => { event.stopPropagation(); togglePlay(); }}
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80"
-                                aria-label={playing ? 'Pause video' : 'Play video'}
-                              >
-                                {playing ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={toggleSound}
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80"
-                                aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-                              >
-                                {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-                              </button>
-                            </div>
                           </div>
                         )}
                       </div>
@@ -255,7 +234,7 @@ const HeroVideoSlider = () => {
                   return (
                     <div
                       key={slide.id}
-                      className="relative aspect-[9/16] min-w-0 shrink-0 grow-0 basis-full"
+                      className="relative aspect-square min-h-0 min-w-0 shrink-0 grow-0 basis-full overflow-hidden"
                       data-testid={`hero-slide-${index + 1}`}
                       aria-hidden={!isActive}
                     >
@@ -272,7 +251,7 @@ const HeroVideoSlider = () => {
           type="button"
           onClick={() => { pauseVideo(); emblaApi?.scrollPrev(); }}
           disabled={!canPrev}
-          className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-ink/90 disabled:pointer-events-none disabled:opacity-30"
+          className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-ink/90 disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10"
           aria-label="Previous slide"
           data-testid="hero-video-prev"
         >
@@ -282,7 +261,7 @@ const HeroVideoSlider = () => {
           type="button"
           onClick={() => { pauseVideo(); emblaApi?.scrollNext(); }}
           disabled={!canNext}
-          className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-ink/90 disabled:pointer-events-none disabled:opacity-30"
+          className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-ink/90 disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10"
           aria-label="Next slide"
           data-testid="hero-video-next"
         >
@@ -290,7 +269,34 @@ const HeroVideoSlider = () => {
         </button>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-3">
+      <div className={`mt-3 flex h-11 items-center gap-2 px-9 sm:gap-3 sm:px-11 ${active === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={active !== 0}>
+        <button
+          type="button"
+          onClick={togglePlay}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80"
+          aria-label={playing ? 'Pause video' : 'Play video'}
+        >
+          {playing ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
+        </button>
+        <button
+          type="button"
+          onClick={seek}
+          className="block h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/25"
+          aria-label="Seek video"
+        >
+          <span className="block h-full rounded-full bg-white" style={{ width: `${progress * 100}%` }} />
+        </button>
+        <button
+          type="button"
+          onClick={toggleSound}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80"
+          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+        >
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
+      </div>
+
+      <div className="mt-3 flex items-center justify-center gap-3">
         <div className="flex items-center gap-2" role="tablist" aria-label="Choose a slide">
           {HERO_SLIDES.map((slide, index) => (
             <button
