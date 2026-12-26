@@ -8,8 +8,8 @@ const HERO_SLIDES = [
     id: 'intro-video',
     type: 'video',
     title: 'Two kinds of work',
-    src: '/about-video.mp4',
-    poster: '/about-video-poster.jpg',
+    src: '/about-video-square.mp4',
+    poster: '/about-video-poster-square.jpg',
     label: 'Every business runs on two kinds of work',
   },
   {
@@ -26,23 +26,41 @@ const HERO_SLIDES = [
   },
 ];
 
+const frostedCircle =
+  'flex items-center justify-center rounded-full border border-white/20 bg-black/35 text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md transition-colors hover:bg-black/50';
+
 const HeroVideoSlider = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', loop: false, skipSnaps: false });
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'start',
+    loop: false,
+    skipSnaps: false,
+    duration: 32,
+  });
   const videoRef = useRef(null);
   const pointerStart = useRef(null);
   const dragged = useRef(false);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [started, setStarted] = useState(false);
+  const [chromeVisible, setChromeVisible] = useState(true);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
+  const chromeTimer = useRef(null);
 
   const pauseVideo = useCallback(() => {
     const video = videoRef.current;
     if (video && !video.paused) video.pause();
     setPlaying(false);
+    setChromeVisible(true);
+  }, []);
+
+  const revealChrome = useCallback(() => {
+    setChromeVisible(true);
+    if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
+    const video = videoRef.current;
+    if (video && !video.paused && !video.ended) {
+      chromeTimer.current = window.setTimeout(() => setChromeVisible(false), 2200);
+    }
   }, []);
 
   const syncActive = useCallback(() => {
@@ -61,36 +79,36 @@ const HeroVideoSlider = () => {
     return () => {
       emblaApi.off('select', syncActive);
     };
-  }, [emblaApi, pauseVideo, syncActive]);
+  }, [emblaApi, syncActive]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return undefined;
 
-    const onTimeUpdate = () => {
-      setProgress(video.duration ? video.currentTime / video.duration : 0);
-    };
     const onPlay = () => {
       setPlaying(true);
-      setStarted(true);
+      setChromeVisible(true);
+      if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
+      chromeTimer.current = window.setTimeout(() => setChromeVisible(false), 2200);
     };
-    const onPause = () => setPlaying(false);
+    const onPause = () => {
+      setPlaying(false);
+      setChromeVisible(true);
+    };
     const onEnded = () => {
       setPlaying(false);
-      setStarted(false);
-      setProgress(0);
+      setChromeVisible(true);
       video.currentTime = 0;
     };
 
-    video.addEventListener('timeupdate', onTimeUpdate);
     video.addEventListener('play', onPlay);
     video.addEventListener('pause', onPause);
     video.addEventListener('ended', onEnded);
     return () => {
-      video.removeEventListener('timeupdate', onTimeUpdate);
       video.removeEventListener('play', onPlay);
       video.removeEventListener('pause', onPause);
       video.removeEventListener('ended', onEnded);
+      if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
     };
   }, []);
 
@@ -130,17 +148,6 @@ const HeroVideoSlider = () => {
     setMuted(video.muted);
   };
 
-  const seek = (event) => {
-    event.stopPropagation();
-    const video = videoRef.current;
-    if (!video || !video.duration) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    video.currentTime = ratio * video.duration;
-    setProgress(ratio);
-    setStarted(true);
-  };
-
   const goTo = (index) => {
     if (index !== 0) pauseVideo();
     emblaApi?.scrollTo(index);
@@ -155,12 +162,16 @@ const HeroVideoSlider = () => {
       event.preventDefault();
       pauseVideo();
       emblaApi?.scrollNext();
+    } else if (event.key === ' ' || event.key === 'Enter') {
+      if (active !== 0) return;
+      event.preventDefault();
+      togglePlay();
     }
   };
 
   return (
     <div
-      className="w-full max-w-[348px] sm:max-w-[412px] lg:max-w-[500px] xl:max-w-[540px] scroll-mt-28 outline-none"
+      className="group/showcase w-full max-w-[372px] scroll-mt-28 outline-none sm:max-w-[436px] lg:max-w-[532px] xl:max-w-[572px]"
       id="hero-video"
       tabIndex={0}
       onKeyDown={onKeyDown}
@@ -169,61 +180,66 @@ const HeroVideoSlider = () => {
       aria-label="APEX CEREBRO showcase"
       data-testid="hero-video-slider"
     >
-      <div className="relative px-9 sm:px-11">
-        <div className="glossy-border relative mx-auto w-[min(100%,270px)] rounded-[28px] p-[3px] sm:w-[324px] lg:w-[412px] xl:w-[452px]">
-          <div className="relative overflow-hidden rounded-[25px] bg-[#030d3a]">
+      <div className="relative px-12">
+        <div className="glossy-border relative mx-auto aspect-square w-[min(100%,292px)] rounded-[28px] p-[2px] sm:w-[340px] lg:w-[428px] xl:w-[468px]">
+          <div className="relative h-full overflow-hidden rounded-[26px] bg-[#030d3a]">
             <div
               ref={emblaRef}
-              className="overflow-hidden"
+              className="h-full overflow-hidden"
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
             >
-              <div className="flex touch-pan-y">
+              <div className="flex h-full touch-pan-y">
                 {HERO_SLIDES.map((slide, index) => {
                   const isActive = index === active;
                   if (slide.type === 'video') {
                     return (
                       <div
                         key={slide.id}
-                        className="relative aspect-square min-h-0 min-w-0 shrink-0 grow-0 basis-full overflow-hidden cursor-pointer"
+                        className="relative h-full min-h-0 min-w-0 shrink-0 grow-0 basis-full cursor-pointer overflow-hidden"
                         onClick={isActive ? togglePlay : undefined}
+                        onMouseMove={isActive ? revealChrome : undefined}
                         data-testid="hero-slide-1"
                         aria-hidden={!isActive}
                       >
-                        <div className="absolute inset-0 bg-[#030d3a]" />
-                        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-8%,rgba(168,197,255,0.26),transparent_58%)]" />
-                        <div className="absolute -left-8 top-10 h-28 w-28 rounded-full bg-[#5B8CFF]/25 blur-[42px]" />
-                        <div className="absolute -right-6 bottom-16 h-28 w-28 rounded-full bg-[#0000FF]/20 blur-[46px]" />
+                        <video
+                          ref={videoRef}
+                          src={slide.src}
+                          poster={slide.poster}
+                          playsInline
+                          preload="metadata"
+                          muted={muted}
+                          className="absolute inset-0 h-full w-full object-cover"
+                          aria-label={slide.label}
+                        />
 
-                        <div className="absolute inset-0 flex items-center justify-center px-3 py-3">
-                          <div className="relative flex h-full items-center justify-center">
-                            <video
-                              ref={videoRef}
-                              src={slide.src}
-                              poster={slide.poster}
-                              playsInline
-                              preload="metadata"
-                              muted={muted}
-                              className="h-full w-auto max-w-full rounded-[16px] bg-[#030d3a] object-contain shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
-                              style={{ aspectRatio: '9 / 16' }}
-                              aria-label={slide.label}
-                            />
-
-                            {!started && (
-                              <img
-                                src={slide.poster}
-                                alt=""
-                                className="pointer-events-none absolute inset-0 h-full w-full rounded-[16px] object-contain"
-                              />
-                            )}
-                          </div>
-                        </div>
-
-                        {isActive && !playing && (
-                          <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-[18%]">
-                            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink shadow-[0_12px_40px_rgba(0,0,0,0.35)] sm:h-16 sm:w-16">
-                              <Play size={24} className="ml-0.5" fill="currentColor" />
-                            </span>
+                        {isActive && (
+                          <div
+                            className={`absolute inset-0 z-20 transition-opacity duration-300 ${chromeVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                            onMouseEnter={revealChrome}
+                            onFocusCapture={revealChrome}
+                          >
+                            <button
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                togglePlay();
+                              }}
+                              className={`absolute bottom-3.5 left-3.5 h-9 w-9 sm:bottom-4 sm:left-4 sm:h-10 sm:w-10 ${frostedCircle}`}
+                              aria-label={playing ? 'Pause video' : 'Play video'}
+                              data-testid="hero-video-card-play"
+                            >
+                              {playing ? <Pause size={15} /> : <Play size={15} className="ml-0.5" fill="currentColor" />}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={toggleSound}
+                              className={`absolute bottom-3.5 right-3.5 h-9 w-9 sm:bottom-4 sm:right-4 sm:h-10 sm:w-10 ${frostedCircle}`}
+                              aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+                              data-testid="hero-video-sound"
+                            >
+                              {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                            </button>
                           </div>
                         )}
                       </div>
@@ -234,7 +250,7 @@ const HeroVideoSlider = () => {
                   return (
                     <div
                       key={slide.id}
-                      className="relative aspect-square min-h-0 min-w-0 shrink-0 grow-0 basis-full overflow-hidden"
+                      className="relative h-full min-h-0 min-w-0 shrink-0 grow-0 basis-full overflow-hidden"
                       data-testid={`hero-slide-${index + 1}`}
                       aria-hidden={!isActive}
                     >
@@ -251,68 +267,53 @@ const HeroVideoSlider = () => {
           type="button"
           onClick={() => { pauseVideo(); emblaApi?.scrollPrev(); }}
           disabled={!canPrev}
-          className="absolute left-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-ink/90 disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10"
+          className={`absolute left-0 top-1/2 z-10 h-8 w-8 -translate-y-1/2 sm:h-9 sm:w-9 ${frostedCircle} ${canPrev ? 'opacity-80 md:opacity-0 md:group-hover/showcase:opacity-100 md:group-focus-within/showcase:opacity-100' : 'pointer-events-none opacity-0'}`}
           aria-label="Previous slide"
           data-testid="hero-video-prev"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={18} />
         </button>
         <button
           type="button"
           onClick={() => { pauseVideo(); emblaApi?.scrollNext(); }}
           disabled={!canNext}
-          className="absolute right-0 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-ink/90 disabled:pointer-events-none disabled:opacity-30 sm:h-10 sm:w-10"
+          className={`absolute right-0 top-1/2 z-10 h-8 w-8 -translate-y-1/2 sm:h-9 sm:w-9 ${frostedCircle} ${canNext ? 'opacity-80 md:opacity-0 md:group-hover/showcase:opacity-100 md:group-focus-within/showcase:opacity-100' : 'pointer-events-none opacity-0'}`}
           aria-label="Next slide"
           data-testid="hero-video-next"
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={18} />
         </button>
       </div>
 
-      <div className={`mt-3 flex h-11 items-center gap-2 px-9 sm:gap-3 sm:px-11 ${active === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={active !== 0}>
+      <div className="mt-4 flex h-9 items-center justify-center gap-2">
         <button
           type="button"
           onClick={togglePlay}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80"
+          className={`h-8 w-8 ${frostedCircle} ${active === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           aria-label={playing ? 'Pause video' : 'Play video'}
+          aria-hidden={active !== 0}
+          tabIndex={active === 0 ? 0 : -1}
+          data-testid="hero-video-play"
         >
-          {playing ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
+          {playing ? <Pause size={14} /> : <Play size={14} className="ml-0.5" fill="currentColor" />}
         </button>
-        <button
-          type="button"
-          onClick={seek}
-          className="block h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/25"
-          aria-label="Seek video"
+        <div
+          className="flex h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 backdrop-blur-md"
+          role="tablist"
+          aria-label="Choose a slide"
         >
-          <span className="block h-full rounded-full bg-white" style={{ width: `${progress * 100}%` }} />
-        </button>
-        <button
-          type="button"
-          onClick={toggleSound}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80"
-          aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
-        >
-          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-        </button>
-      </div>
-
-      <div className="mt-3 flex items-center justify-center gap-3">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Choose a slide">
           {HERO_SLIDES.map((slide, index) => (
             <button
               key={slide.id}
               type="button"
               onClick={() => goTo(index)}
-              className={`h-2.5 rounded-full transition-all ${index === active ? 'w-6 bg-white' : 'w-2.5 bg-white/35 hover:bg-white/60'}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${index === active ? 'w-4 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'}`}
               aria-label={`Show slide ${index + 1}: ${slide.title}`}
               aria-current={index === active ? 'true' : undefined}
               data-testid={`hero-video-dot-${index + 1}`}
             />
           ))}
         </div>
-        <span className="text-xs font-semibold tracking-[0.16em] text-white/70" data-testid="hero-video-counter">
-          {active + 1} / {HERO_SLIDES.length}
-        </span>
       </div>
     </div>
   );
