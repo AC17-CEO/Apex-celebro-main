@@ -63,14 +63,14 @@ describe('Calendly booking click tracking', () => {
   });
 
   test('maps the two paid Calendly sessions to labels and GBP values', () => {
-    expect(isCalendlyBookingUrl('https://calendly.com/ceo-apexcerebro/30min')).toBe(true);
+    expect(isCalendlyBookingUrl('https://calendly.com/ceo-apexcerebro/focused-deep-dive')).toBe(true);
     expect(isCalendlyBookingUrl('https://example.com/contact')).toBe(false);
-    expect(getCalendlyBookingMeta('https://calendly.com/ceo-apexcerebro/30min')).toEqual({
+    expect(getCalendlyBookingMeta('https://calendly.com/ceo-apexcerebro/focused-deep-dive')).toEqual({
       content_name: '45-Minute Consultation',
       value: 120,
       currency: 'GBP',
     });
-    expect(getCalendlyBookingMeta('https://calendly.com/ceo-apexcerebro/90-minute-meeting')).toEqual({
+    expect(getCalendlyBookingMeta('https://calendly.com/ceo-apexcerebro/full-review')).toEqual({
       content_name: '90-Minute Strategy Session',
       value: 250,
       currency: 'GBP',
@@ -94,9 +94,9 @@ describe('Calendly booking click tracking', () => {
   test('attaches to Calendly links and marked booking CTAs', () => {
     window.fbq = jest.fn();
     document.body.innerHTML = `
-      <a id="consult" href="https://calendly.com/ceo-apexcerebro/30min" target="_blank" rel="noopener noreferrer">Book 45</a>
-      <a id="strategy" href="https://calendly.com/ceo-apexcerebro/90-minute-meeting" target="_blank" rel="noopener noreferrer"><span>Book 90</span></a>
-      <button id="cta" data-calendly-booking data-calendly-url="https://calendly.com/ceo-apexcerebro/30min" data-booking-name="45-Minute Consultation" data-booking-value="120">Book this session</button>
+      <a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" target="_blank" rel="noopener noreferrer">Book 45</a>
+      <a id="strategy" href="https://calendly.com/ceo-apexcerebro/full-review" target="_blank" rel="noopener noreferrer"><span>Book 90</span></a>
+      <button id="cta" data-calendly-booking data-calendly-url="https://calendly.com/ceo-apexcerebro/focused-deep-dive" data-booking-name="45-Minute Consultation" data-booking-value="120">Book this session</button>
       <a id="other" href="https://apexcerebro.co.uk/contact">Contact</a>
     `;
     detach = attachCalendlyBookingClickTracking();
@@ -129,7 +129,7 @@ describe('Calendly booking click tracking', () => {
 
   test('does not double-fire Schedule or Lead for one click', () => {
     window.fbq = jest.fn();
-    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min" target="_blank">Book</a>';
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" target="_blank">Book</a>';
     detach = attachCalendlyBookingClickTracking();
     attachCalendlyBookingClickTracking();
 
@@ -142,7 +142,7 @@ describe('Calendly booking click tracking', () => {
 
   test('tracks middle-click without blocking the new tab', () => {
     window.fbq = jest.fn();
-    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min">Book</a>';
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive">Book</a>';
     detach = attachCalendlyBookingClickTracking();
 
     const event = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
@@ -154,7 +154,7 @@ describe('Calendly booking click tracking', () => {
 
   test('lets booking links work when fbq is missing', () => {
     delete window.fbq;
-    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min">Book</a>';
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive">Book</a>';
     detach = attachCalendlyBookingClickTracking();
 
     const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
@@ -171,7 +171,7 @@ describe('Calendly booking click tracking', () => {
     delete window.location;
     window.location = { ...originalLocation, assign, origin: originalLocation.origin };
 
-    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min">Book</a>';
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive">Book</a>';
     detach = attachCalendlyBookingClickTracking();
 
     const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
@@ -180,14 +180,14 @@ describe('Calendly booking click tracking', () => {
     expect(event.defaultPrevented).toBe(true);
     expect(assign).not.toHaveBeenCalled();
     jest.advanceTimersByTime(180);
-    expect(assign).toHaveBeenCalledWith('https://calendly.com/ceo-apexcerebro/30min');
+    expect(assign).toHaveBeenCalledWith('https://calendly.com/ceo-apexcerebro/focused-deep-dive');
 
     window.location = originalLocation;
   });
 
   test('does not delay target=_blank or modified clicks', () => {
     window.fbq = jest.fn();
-    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/30min" target="_blank">Book</a>';
+    document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" target="_blank">Book</a>';
     detach = attachCalendlyBookingClickTracking();
 
     const blankEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });

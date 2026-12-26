@@ -6,14 +6,14 @@ export const META_PIXEL_ID = '1710451250495425';
 
 export const CALENDLY_BOOKING_SESSIONS = [
   {
-    path: '/ceo-apexcerebro/30min',
-    url: 'https://calendly.com/ceo-apexcerebro/30min',
+    path: '/ceo-apexcerebro/focused-deep-dive',
+    url: 'https://calendly.com/ceo-apexcerebro/focused-deep-dive',
     content_name: '45-Minute Consultation',
     value: 120,
   },
   {
-    path: '/ceo-apexcerebro/90-minute-meeting',
-    url: 'https://calendly.com/ceo-apexcerebro/90-minute-meeting',
+    path: '/ceo-apexcerebro/full-review',
+    url: 'https://calendly.com/ceo-apexcerebro/full-review',
     content_name: '90-Minute Strategy Session',
     value: 250,
   },
