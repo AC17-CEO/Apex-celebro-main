@@ -214,7 +214,7 @@ const ConsultationTermsPage = () => (
     </Section>
 
     <Section heading="16. Agreement on the booking form">
-      <p>Place this tick box, required, just above the payment button:</p>
+      <p>Before you pay, you must tick this box on the booking form:</p>
       <p>☐ I have read and agree to the Apex Cerebro Consultation Terms and Conditions and the Terms of Service, and I have read the Privacy Policy. I understand that my consultation fee is <strong>non-refundable</strong> and that my consultation is <strong>non-transferable. I understand that my session will be recorded to prepare my written summary</strong>, and I confirm I am booking for business purposes.</p>
     </Section>
   </LegalShell>

@@ -21,10 +21,10 @@ const Hero = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-10">
-              <button onClick={() => navigate('/contact')} className="group flex items-center gap-3 bg-white text-ink rounded-full pl-6 pr-2 py-2 font-bold text-[15px] shadow-[0_10px_34px_rgba(0,0,0,0.25)] hover:shadow-xl transition-all duration-300" data-testid="hero-book-btn">
+              <a href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" className="group flex items-center gap-3 bg-white text-ink rounded-full pl-6 pr-2 py-2 font-bold text-[15px] shadow-[0_10px_34px_rgba(0,0,0,0.25)] hover:shadow-xl transition-all duration-300 no-underline" data-testid="hero-book-btn">
                 Book a 45-minute Deep-Dive: £120
                 <span className="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5"><ArrowRight size={18} /></span>
-              </button>
+              </a>
               <button onClick={() => navigate('/services')} className="rounded-full bg-white/12 backdrop-blur-md border border-white/35 text-white px-7 py-3.5 font-semibold text-[15px] hover:bg-white/22 transition-all duration-300">
                 See what we build
               </button>

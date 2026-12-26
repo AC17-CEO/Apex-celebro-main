@@ -64,7 +64,7 @@ const PrivacyPage = () => (
     </Section>
 
     <Section heading="Information we collect">
-      <p>When you submit the consultation intake form, we collect the details you provide, such as your business name, website, decision-maker, the tasks you described, estimated hours lost, package interest, email, and phone number. We also collect basic, anonymous usage analytics.</p>
+      <p>When you submit the consultation intake form, we collect the details you provide, such as your business name, website, decision-maker, the tasks you described, estimated hours lost, email, and phone number. We also collect basic, anonymous usage analytics.</p>
     </Section>
 
     <Section heading="How we use it">
