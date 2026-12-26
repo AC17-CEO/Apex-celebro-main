@@ -18,7 +18,7 @@ const CTABand = ({ heading = 'Ready to hand the busywork to AI?', sub = 'Tell us
               className="group mt-10 inline-flex items-center gap-3 bg-brand-600 text-white rounded-full pl-8 pr-2 py-2 font-bold text-base glossy-border feature-card overflow-hidden hover:bg-brand-700 transition-all duration-300"
               data-testid="ctaband-book-btn"
             >
-              Book a Call
+              Book your consultation
               <span className="w-10 h-10 rounded-full bg-white text-ink flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowRight size={19} />
               </span>

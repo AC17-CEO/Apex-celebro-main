@@ -56,11 +56,11 @@ const Sub = ({ heading, children }) => (
 );
 
 const PrivacyPage = () => (
-  <LegalShell title="Privacy Policy" updated="21/12/2026">
+  <LegalShell title="Privacy Policy" updated="26/12/2026">
     <p>APEX CEREBRO (“we”, “us”) respects your privacy. This policy explains what we collect through this website, through our marketing and advertising, and how we use it.</p>
 
     <Section heading="Who we are">
-      <p>APEX CEREBRO is the trading name of Apex Cerebro Ltd, a company registered in England and Wales (company number 17145571), registered office 71-75 Shelton Street, London WC2H 9JQ. Apex Cerebro Ltd is the controller of the personal data described in this policy and is registered with the Information Commissioner’s Office (registration number ZC132664). For any privacy question or request, email <a href="mailto:ceo@apexcerebro.co.uk" className={linkCls}>ceo@apexcerebro.co.uk</a> or write to us at our registered office.</p>
+      <p>APEX CEREBRO is the trading name of Apex Cerebro Ltd, a company registered in England and Wales (company number 17145571), registered office 71–75 Shelton Street, London WC2H 9JQ. Apex Cerebro Ltd is the controller of the personal data described in this policy and is registered with the Information Commissioner’s Office (registration number ZC132664). For any privacy question or request, email <a href="mailto:ceo@apexcerebro.co.uk" className={linkCls}>ceo@apexcerebro.co.uk</a> or write to us at our registered office.</p>
     </Section>
 
     <Section heading="Information we collect">
@@ -68,7 +68,17 @@ const PrivacyPage = () => (
     </Section>
 
     <Section heading="How we use it">
-      <p>We use the information from your intake form to review your request, assess fit, and contact you about a potential engagement. We do not sell your data. How we use data for marketing and advertising is explained in the next section.</p>
+      <p>We use the information from your intake form to review your request, assess fit, and contact you about a potential engagement or a consultation you have booked. We do not sell your data. How we use data for consultations, marketing and advertising is explained below.</p>
+    </Section>
+
+    <Section heading="Consultations">
+      <p>We offer two paid consultations, held online by video call: the 45-minute Focused Deep-Dive and the 90-minute Full Review Strategy Session. Our Consultation Terms and Conditions explain how they work.</p>
+      <p><strong>What we collect.</strong> Your name, business name, email and phone number, your booking details, your answers to any pre-consultation questions, and confirmation that you agreed to our Consultation Terms. Payments are handled by our payment provider. We receive confirmation of payment but do not see or store your full card details.</p>
+      <p><strong>Recording.</strong> We record each consultation (video, audio and screen-share) so we can prepare your written summary accurately and keep a record of what we advised. We remind you at the start of the call. If you would rather not be recorded, tell us before or at the start of the session and we will take written notes instead. Please do not show passwords, bank details or your customers’ personal information on screen. If you do, we delete that part of the recording.</p>
+      <p><strong>Transcription and your summary.</strong> We may use a transcription or AI note-taking provider to turn the recording into notes. The provider acts only on our instructions and may not use your recording for its own purposes. Within 3 working days of your session we email you a written summary: an action summary for the 45-minute session, or a prioritised automation plan with a rough cost and time-saving estimate for the 90-minute session.</p>
+      <p><strong>Our lawful basis.</strong> Contract, to deliver the consultation you paid for and send your summary. Legitimate interests, to record the session for accuracy and to keep a record of our advice. Legal obligation, to keep payment and accounting records.</p>
+      <p><strong>How long we keep it.</strong> We delete recordings and transcripts within 90 days of your session. We keep your written summary and consultation notes for up to 24 months after our last contact, or for the length of any later agreement with us if you become a client. We keep payment and invoice records for 6 years, as UK tax law requires.</p>
+      <p><strong>Who can see it.</strong> Only Apex Cerebro and the specialist who runs your session, plus the transcription, video call, email and payment providers we use to deliver it. We do not share your recording or summary with anyone else unless you agree or the law requires it. You can ask for a copy of your recording while we hold it.</p>
     </Section>
 
     <Section heading="Marketing, outreach and advertising">

@@ -10,6 +10,7 @@ import FAQPage from './components/apex/FAQPage';
 import PrivacyPage from './components/apex/PrivacyPage';
 import TermsPage from './components/apex/TermsPage';
 import ConsultationTermsPage from './components/apex/ConsultationTermsPage';
+import PricingPage from './components/apex/PricingPage';
 import VisitorTracker from './components/support/VisitorTracker';
 import MetaPixelTracker from './components/apex/MetaPixelTracker';
 
@@ -33,6 +34,7 @@ function App() {
           <Route path="/services/:id" element={<ServiceDetail />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

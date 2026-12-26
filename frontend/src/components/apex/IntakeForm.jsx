@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Mail } from 'lucide-react';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Checkbox } from '../ui/checkbox';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
 import { trackMetaLead } from '../../lib/metaPixel';
 import PolicyAcceptance from './PolicyAcceptance';
 
@@ -14,22 +13,14 @@ const BOTTLENECKS = [
   'Data entry backlogs',
 ];
 
-const PACKAGES = [
-  'Simple Automation',
-  'Multi-System Solution',
-  'Enterprise',
-  'Custom',
-];
-
 const FORM_NAME = 'consultation-intake';
 const inputCls = 'h-12 rounded-xl border-black/12 bg-white text-ink placeholder:text-ink/35 focus-visible:ring-brand-600 focus-visible:ring-2';
 
 const encodeForm = (fields) => new URLSearchParams(fields).toString();
 
-const IntakeForm = ({ initialPackage = '' }) => {
+const IntakeForm = () => {
   const [form, setForm] = useState({ companyName: '', website: '', decisionMaker: '', hours: '', otherBottleneck: '', email: '', phone: '' });
   const [bottlenecks, setBottlenecks] = useState([]);
-  const [pkg, setPkg] = useState(initialPackage);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -37,8 +28,6 @@ const IntakeForm = ({ initialPackage = '' }) => {
   const [botField, setBotField] = useState('');
   const submittedRef = useRef(false);
   const [acceptedPolicies, setAcceptedPolicies] = useState(false);
-
-  useEffect(() => { if (initialPackage) setPkg(initialPackage); }, [initialPackage]);
 
   const set = (k, v) => { setForm((f) => ({ ...f, [k]: v })); if (errors[k]) setErrors((e) => ({ ...e, [k]: '' })); };
   const toggle = (b) => {
@@ -63,7 +52,7 @@ const IntakeForm = ({ initialPackage = '' }) => {
     if (Object.keys(e).length) { setErrors(e); return; }
     if (botField) return;
 
-    const payload = { ...form, bottlenecks, package: pkg, acceptedPolicies: true, submittedAt: new Date().toISOString() };
+    const payload = { ...form, bottlenecks, acceptedPolicies: true, submittedAt: new Date().toISOString() };
     try {
       const prev = JSON.parse(localStorage.getItem('apex_leads') || '[]');
       localStorage.setItem('apex_leads', JSON.stringify([payload, ...prev]));
@@ -86,7 +75,6 @@ const IntakeForm = ({ initialPackage = '' }) => {
           bottlenecks: bottlenecks.join(', '),
           otherBottleneck: form.otherBottleneck.trim(),
           hours: form.hours,
-          package: pkg,
           email: form.email.trim(),
           phone: form.phone.trim(),
           acceptedPolicies: acceptedPolicies ? 'yes' : 'no',
@@ -97,7 +85,6 @@ const IntakeForm = ({ initialPackage = '' }) => {
       submittedRef.current = true;
       trackMetaLead({
         content_name: 'Consultation intake',
-        content_category: pkg || 'unspecified',
       });
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -116,8 +103,8 @@ const IntakeForm = ({ initialPackage = '' }) => {
         </div>
         <h2 className="font-display font-bold text-3xl text-ink mb-4">Request received.</h2>
         <p className="text-ink/65 text-lg leading-relaxed max-w-md mx-auto">
-          We review every submission before scheduling a call. You&rsquo;ll hear from us within
-          <span className="font-semibold text-ink"> 1 business day</span>.
+          We’ll reply within
+          <span className="font-semibold text-ink"> 1 business day</span> with the session that fits best.
         </p>
       </div>
     );
@@ -167,22 +154,9 @@ const IntakeForm = ({ initialPackage = '' }) => {
         {errors.bottlenecks && <p className="text-sm text-red-600">{errors.bottlenecks}</p>}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <Label className="text-ink font-semibold">Hours per week spent on this</Label>
-          <Input name="hours" type="number" min="0" value={form.hours} onChange={(e) => set('hours', e.target.value)} placeholder="e.g. 20" className={inputCls} />
-        </div>
-        <div className="space-y-2">
-          <Label className="text-ink font-semibold">Package interest</Label>
-          <Select value={pkg} onValueChange={setPkg}>
-            <SelectTrigger className={`${inputCls} data-[placeholder]:text-ink/35`}>
-              <SelectValue placeholder="Select a package" />
-            </SelectTrigger>
-            <SelectContent>
-              {PACKAGES.map((p) => (<SelectItem key={p} value={p}>{p}</SelectItem>))}
-            </SelectContent>
-          </Select>
-        </div>
+      <div className="space-y-2">
+        <Label className="text-ink font-semibold">Hours per week spent on this</Label>
+        <Input name="hours" type="number" min="0" value={form.hours} onChange={(e) => set('hours', e.target.value)} placeholder="e.g. 20" className={inputCls} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

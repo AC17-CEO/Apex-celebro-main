@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Pricing is fixed and shared upfront. Each plan is a one-time build plus a retainer for ongoing support: Simple Automation £8,000 (+ £3,500 monthly retainer), Multi-System Solution £15,000 (+ £7,000 monthly retainer), Enterprise £35,000 (+ £15,000 monthly retainer) and Custom £50,000 (+ £35,000 monthly retainer). No hourly billing or hidden costs.',
+    a: 'Start with a consultation: the 45-minute Focused Deep-Dive is £120, and the 90-minute Full Review Strategy Session is £250. If you go ahead, builds start from £8,000. Each plan is a one-time build plus a retainer for ongoing support: Simple Automation £8,000 (+ £3,500 monthly retainer), Multi-System Solution £15,000 (+ £7,000 monthly retainer), Enterprise £35,000 (+ £15,000 monthly retainer) and Custom £50,000 (+ £35,000 monthly retainer). No hourly billing. Every cost is agreed in writing before we start.',
   },
   {
     q: 'What happens after launch?',
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: 'How do I get started?',
-    a: 'Book a call through the site and tell us what’s taking up most of your time. We review every request and get back to you within one business day with a suggested approach and a clear next step.',
+    a: 'Book a consultation through the site, or send a question and tell us what’s taking up most of your time. We reply within one business day with the session that fits.',
   },
 ];
 
@@ -57,7 +57,7 @@ const FAQPage = () => {
           <h1 className="font-display font-bold text-white text-4xl lg:text-6xl leading-tight max-w-3xl mx-auto">Questions, answered.</h1>
           <p className="text-white/65 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
             Everything you need to know about working with us.<br className="hidden sm:block" />{' '}
-            Still curious? Book a call and ask us directly.
+            Still curious? Book a consultation and ask us directly.
           </p>
         </div>
       </section>
@@ -85,7 +85,7 @@ const FAQPage = () => {
         </div>
       </section>
 
-      <CTABand heading="Still have a question?" sub="Book a call and we'll walk you through exactly how we could save you time." />
+      <CTABand heading="Still have a question?" sub="Book a consultation and we'll walk you through exactly how we could save you time." />
       <Footer />
     </div>
   );
