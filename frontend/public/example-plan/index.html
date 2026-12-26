@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example strategy session summary</title>
+<meta name="claude:search" content="An example meeting summary for a 90-minute automation strategy session, laid out like an AI meeting-notes report. It shows session details, speakers, a summary, timestamped key moments, a prioritised automation plan, the value expected against the investment, and to-do items, in deep navy and electric blue. Also known as a consultation summary or meeting minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#010824);--card:light-dark(#fff,#071440);--ink:light-dark(#0b1233,#e8ecff);--mute:light-dark(#5a6488,#9aa7d9);--line:light-dark(#dfe4f4,#1b2a66);--navy:#021048;--deep:#010a81;--elec:#0014fd;--sky:#6ea6ff;--soft:light-dark(#e9eeff,#0c1d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(135deg,var(--navy),var(--deep) 60%,var(--elec));color:#fff;padding:28px 16px 34px}
+.w{max-width:1040px;margin:0 auto}
+.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.08;margin:14px 0 8px;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#cfd9ff}
+.meta b{color:#fff;font-weight:600}
+.spk{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sp{display:flex;align-items:center;gap:8px;background:#ffffff18;border-radius:99px;padding:5px 14px 5px 5px;font-size:14px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--navy)}
+nav{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{flex:none;padding:13px 12px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus{color:var(--elec);border-color:var(--elec);outline:none}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px}
+h2{font-size:21px;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:10px}
+h2 i{width:10px;height:22px;border-radius:4px;background:var(--elec);display:inline-block}
+p{margin:0 0 10px;max-width:70ch}
+.example-bar{max-width:none;margin:0;padding:12px 16px;background:#010824;color:#fff;font:600 14px/1.4 Poppins,system-ui,sans-serif;text-align:center}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.big div{background:var(--soft);border-radius:12px;padding:14px}
+.big b{display:block;font-size:30px;font-weight:800;color:var(--elec);line-height:1.1}
+:root[data-theme=dark] .big b{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big b{color:var(--sky)}}
+.big span{font-size:14px;color:var(--mute)}
+.km{list-style:none;margin:0;padding:0}
+.km li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.km li:first-child{border-top:0}
+.ts{font-weight:700;color:var(--elec);font-size:14px;background:var(--soft);border-radius:8px;text-align:center;padding:3px 0;height:fit-content}
+.km h3{margin:0 0 2px;font-size:16px}
+.km p{margin:0;color:var(--mute);font-size:15px}
+.who{font-size:13px;font-weight:600;color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,240px) 1fr 64px;gap:10px;align-items:center;font-size:14px}
+.tr{background:var(--soft);border-radius:99px;height:14px;overflow:hidden}
+.tr i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--elec));border-radius:99px}
+.plan{display:grid;gap:12px}
+.pi{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.pi:first-child{border-color:var(--elec);box-shadow:0 0 0 1px var(--elec) inset}
+.n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.pi:first-child .n{background:var(--elec)}
+.pi h3{margin:0;font-size:16px}.pi p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.sv{font-size:13px;font-weight:700;color:var(--elec);margin-top:6px}
+:root[data-theme=dark] .sv,:root[data-theme=dark] .ts{color:var(--sky)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sv,:root:not([data-theme=light]) .ts{color:var(--sky)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.todo li:first-child{border-top:0}
+.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--elec);flex:none}
+.todo small{display:block;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.bar{grid-template-columns:1fr 46px}.bar .tr{grid-column:1/-1;order:3}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<p class="example-bar">
+  <a href="/" style="color:#fff;text-decoration:none">Apex Cerebro</a>
+  <span style="opacity:.55"> · </span>
+  Example plan
+</p>
+<header><div class="w">
+<span class="tag">Example summary: made-up business, names and figures</span>
+<h1>Full Review Strategy Session: Brightwarm Heating</h1>
+<div class="meta"><span><b>Date</b> Tue 12 Jan 2027, 10:00</span><span><b>Length</b> 1h 30m</span><span><b>Type</b> 90-minute strategy session, video call</span><span><b>Template</b> Strategy session</span></div>
+<div class="spk" id="spk"></div>
+</div></header>
+<nav><div class="w">
+<a href="#summary">Summary</a><a href="#moments">Key moments</a><a href="#time">Where the time goes</a><a href="#plan">Plan</a><a href="#cost">Value and investment</a><a href="#todo">To-do</a>
+</div></nav>
+<main class="w">
+<section id="summary"><h2><i></i>Summary</h2>
+<p>Brightwarm's office team spends about 38 hours a week on work done by hand. The bigger cost is lost work: about 25 enquiries a week arrive after hours, wait until the next morning, and around 1 in 5 of those customers books elsewhere.</p>
+<p>The recommended first step is an automatic reply and booking link for every enquiry. Service reminders, invoicing, payment chasing and review requests can follow as one connected system.</p>
+<div class="big"><div><b>£11k to £13k</b><span>value a month we expect to unlock</span></div><div><b>29 to 34 hrs</b><span>office time freed a week</span></div><div><b>About 3 months</b><span>to pay back the build</span></div></div>
+</section>
+<section id="moments"><h2><i></i>Key moments</h2><ul class="km" id="km"></ul></section>
+<section id="time"><h2><i></i>Where the time goes</h2><p class="note" style="margin-top:0">Hours a week, from Brightwarm's own estimates in the session.</p><div class="bars" id="bars"></div></section>
+<section id="plan"><h2><i></i>Your plan: what to automate first</h2><div class="plan" id="plan-list"></div></section>
+<section id="cost"><h2><i></i>Value we expect to unlock</h2>
+<p class="note" style="margin-top:0">Rough monthly estimates for the full system, based on what Brightwarm told us in the session.</p>
+<div class="bars" id="val"></div>
+<div class="big"><div><b>£11k to £13k</b><span>total value a month</span></div><div><b>£15,000</b><span>cash freed once, as overdue invoices fall from about £25,000 to £10,000</span></div></div>
+<h2 style="margin-top:26px"><i></i>Your investment</h2>
+<table class="stack"><thead><tr><th>Option</th><th>Covers</th><th>Plan</th><th>Investment</th></tr></thead><tbody>
+<tr><td><b>A. Start with enquiries</b></td><td>Priority 1 only, about £8,000 a month of the value</td><td>Simple Automation</td><td>£8,000 build + £3,500 a month</td></tr>
+<tr><td><b>B. Full system (recommended)</b></td><td>Priorities 1 to 5, connected</td><td>Multi-System Solution</td><td>£15,000 build + £7,000 a month</td></tr>
+</tbody></table>
+<p class="note">On Option B, the expected value is about £5,000 a month more than the retainer, so the build would pay for itself in about 3 months. The retainer covers a dedicated developer who monitors, fixes and updates the system. Software subscriptions such as Zapier are paid separately. A fixed price is agreed in writing before any work starts.</p>
+<p class="note">How we estimated: recovering half of the after-hours enquiries now lost (about 2 installs at £3,000 and 8 repairs at £180 a month); about 25 more services a month at £95 from reminders; 30 office hours a week saved at £18 an hour. Review requests aren't counted. These are estimates, not a quote or a guarantee.</p>
+</section>
+<section id="todo"><h2><i></i>To-do</h2><ul class="todo" id="todo-list"></ul></section>
+</main>
+<footer>
+  <p>Example only: a made-up business. Estimates depend on enquiry volumes and how the team uses the system. Results are not guaranteed.</p>
+  <p style="margin-top:10px">© 2026 Apex Cerebro Ltd. Registered in England and Wales, company no. 17145571. Registered office: 71–75 Shelton Street, London WC2H 9JQ. ICO registration ZC132664. <a href="#" data-cookie-settings>Cookie settings</a></p>
+</footer>
+<script>
+{
+const S=[['Consultant','C','#6ea6ff'],['Owner, Brightwarm','O','#ffd65a'],['Office manager','M','#7be0a4']];
+document.getElementById('spk').innerHTML=S.map(s=>`<span class="sp"><span class="av" style="background:${s[2]}">${s[1]}</span>${s[0]}</span>`).join('');
+const K=[['02:10','How the business runs','Owner','Owner, 15 engineers and 2 office staff, covering South London. About 60 enquiries a week. Tools: Gmail, WhatsApp, Google Calendar, Excel, Xero and a website form.'],
+['14:35','Enquiries after hours','Owner','About 25 enquiries a week arrive after hours. Replies wait until the morning, and about 1 in 5 of those customers books elsewhere.'],
+['27:50','Service reminders','Office manager','Reminders come from an Excel list and phone calls. They get missed when the team is busy.'],
+['41:20','Job sheets and invoices','Office manager','Engineers send photos of paper job sheets. Invoices go out 3 to 5 days late, and typing errors cause disputes.'],
+['55:05','Unpaid invoices','Owner','About £25,000 is usually overdue. Chasing is done by hand when there is time.'],
+['68:40','Agreeing priorities','Consultant','Start with enquiries, because that is where jobs are lost. The rest can follow as one system.'],
+['82:15','Next steps','Consultant','Brightwarm to send a sample job sheet and reminder list. Apex Cerebro to send a written scope if they want to go ahead.']];
+document.getElementById('km').innerHTML=K.map(k=>`<li><span class="ts">${k[0]}</span><div><h3>${k[1]}</h3><span class="who">${k[2]}</span><p>${k[3]}</p></div></li>`).join('');
+const B=[['Answering enquiries and booking',12],['Job sheets to invoices',10],['Service reminders',8],['Chasing unpaid invoices',5],['Asking for reviews',3]];
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="bar"><span>${b[0]}</span><div class="tr"><i style="width:${b[1]/12*100}%"></i></div><b>${b[1]} h</b></div>`).join('');
+const P=[['Instant enquiry reply and booking','Every call-back request, WhatsApp and web form gets a reply within minutes, with a link to book a visit into Google Calendar. Details are saved to one customer list.','10 to 11 hours'],
+['Service reminders','Customers due a service get a text and email with a booking link, 11 months after their last visit.','6 to 7 hours'],
+['Job sheet to invoice','Engineers fill in a phone form on site. The invoice is created in Xero and sent the same day.','8 to 9 hours'],
+['Payment chasing','Polite reminders go out at 7, 14 and 21 days. Anything still unpaid is flagged to the owner.','3 to 4 hours'],
+['Review requests','A review link is sent 2 days after each finished job.','2 to 3 hours']];
+const V=[['Recovered enquiries',7440],['Repeat services from reminders',2375],['Office time saved',2340]];
+document.getElementById('val').innerHTML=V.map(v=>`<div class="bar"><span>${v[0]}</span><div class="tr"><i style="width:${v[1]/7440*100}%"></i></div><b>£${(v[1]/1000).toFixed(1)}k</b></div>`).join('');
+document.getElementById('plan-list').innerHTML=P.map((p,i)=>`<div class="pi"><span class="n">${i+1}</span><div><h3>${p[0]}</h3><p>${p[1]}</p><div class="sv">Rough time saved: ${p[2]} a week</div></div></div>`).join('');
+const D=[['Send a sample job sheet and the service reminder list, with customer names removed','Brightwarm · this week'],['Send a written scope and agreement for Option A or B','Apex Cerebro · when Brightwarm confirms'],['Confirm which accounts the automation connects to and who will use it','Brightwarm and Apex Cerebro · before the build'],['Add a line to automated replies saying they are automated','Apex Cerebro · during the build']];
+document.getElementById('todo-list').innerHTML=D.map((d,i)=>`<li><input type="checkbox" id="t${i}" aria-label="${d[0]}"><label for="t${i}">${d[0]}<small>${d[1]}</small></label></li>`).join('');
+}
+</script>
+<div id="ac-cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden
+  style="position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;color:#111;border:1px solid #ddd;border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.15);font:15px/1.5 system-ui,sans-serif;z-index:99999">
+  <strong style="display:block;font-size:17px;margin-bottom:6px">Cookies on Apex Cerebro</strong>
+  <p style="margin:0 0 14px">We count visits without cookies. With your permission, we'd also like to use Meta advertising cookies to measure our ads and show them to people who have visited our site. These stay off unless you accept. <a href="/privacy#cookies">Privacy and cookies policy</a></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" id="ac-accept" style="flex:1;min-width:180px;padding:10px 16px;border-radius:8px;border:1px solid #111;background:#111;color:#fff;cursor:pointer">Accept advertising cookies</button>
+    <button type="button" id="ac-reject" style="flex:1;min-width:180px;padding:10px 16px;border-radius:8px;border:1px solid #111;background:#111;color:#fff;cursor:pointer">Reject</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'ac_cookie_consent';
+  var MAX_AGE_MS = 1000 * 60 * 60 * 24 * 182;
+  var PIXEL_ID = '1710451250495425';
+  var banner = document.getElementById('ac-cookie-banner');
+  var loaded = false;
+  function getConsent() {
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY));
+      if (c && (Date.now() - c.ts) < MAX_AGE_MS) return c.value;
+    } catch (e) {}
+    return null;
+  }
+  function setConsent(value) {
+    try { localStorage.setItem(KEY, JSON.stringify({ value: value, ts: Date.now() })); } catch (e) {}
+  }
+  function loadMetaPixel() {
+    if (loaded) return; loaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function show() { banner.hidden = false; }
+  function hide() { banner.hidden = true; }
+  document.getElementById('ac-accept').addEventListener('click', function () {
+    setConsent('granted'); hide(); loadMetaPixel();
+  });
+  document.getElementById('ac-reject').addEventListener('click', function () {
+    var wasGranted = getConsent() === 'granted';
+    setConsent('denied'); hide();
+    if (wasGranted) location.reload();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-cookie-settings]');
+    if (t) { e.preventDefault(); show(); }
+  });
+  var consent = getConsent();
+  if (consent === 'granted') loadMetaPixel();
+  else if (consent === null) show();
+})();
+</script>
+</body>
+</html>

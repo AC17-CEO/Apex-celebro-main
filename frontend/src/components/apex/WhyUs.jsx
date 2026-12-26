@@ -22,7 +22,7 @@ const WhyUs = () => {
         <div className="max-w-2xl mb-16">
           <span className="text-brand-400 font-bold tracking-[0.18em] text-xs uppercase">Why work with us</span>
           <h2 className="font-display font-bold text-4xl lg:text-5xl mt-4 leading-tight">
-            Built by people who do the work.
+            Why work with us
           </h2>
         </div>
 

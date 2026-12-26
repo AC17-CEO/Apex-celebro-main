@@ -103,10 +103,10 @@ const SessionTable = () => (
 );
 
 const ConsultationTermsPage = () => (
-  <LegalShell title="Apex Cerebro — Consultation Terms and Conditions" updated="23 November 2026">
+  <LegalShell title="Apex Cerebro — Consultation Terms and Conditions" updated="26 December 2026">
     <Section heading="1. About these terms">
       <p>These terms apply to every consultation booked with Apex Cerebro. Please read them before you pay. Once you tick the box on the booking form and pay, you have agreed to them.</p>
-      <p><strong>Who we are.</strong> "Apex Cerebro", "we", "us" and "our" mean Apex Cerebro Ltd, a company registered in England and Wales (company number 17145571), registered office 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom. "You" and "your" mean the person or business booking the consultation.</p>
+      <p><strong>Who we are.</strong> "Apex Cerebro", "we", "us" and "our" mean Apex Cerebro Ltd, a company registered in England and Wales (company number 17145571), registered office 71–75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom. "You" and "your" mean the person or business booking the consultation.</p>
       <p><strong>Business use.</strong> Our consultations are for business owners, about their business. By booking, you confirm that you are booking for business purposes and that you have the authority to agree to these terms for your business.</p>
     </Section>
 
@@ -128,7 +128,7 @@ const ConsultationTermsPage = () => (
       <ul className="list-disc pl-5 space-y-2">
         <li>The consultation fee is <strong>the price of the session you choose (£120 or £250)</strong>, payable in full at the time of booking.</li>
         <li>Your booking is confirmed only when payment has been received and you have received a confirmation email from us.</li>
-        <li>Prices are shown in pounds sterling (GBP). VAT will be added on top at the applicable rate. Any bank, currency conversion or card charges from your provider are your responsibility.</li>
+        <li>Prices are shown in pounds sterling (GBP). The price you see is the price you pay. Any bank, currency conversion or card charges from your provider are your responsibility.</li>
         <li>Paying for a consultation does not commit you to buying any other Apex Cerebro service.</li>
       </ul>
     </Section>
@@ -211,6 +211,11 @@ const ConsultationTermsPage = () => (
         <li><strong>Law:</strong> these terms are governed by the law of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</li>
         <li><strong>Contact:</strong> questions about these terms can be sent to <a href="mailto:ceo@apexcerebro.co.uk" className={linkCls}>ceo@apexcerebro.co.uk</a>.</li>
       </ul>
+    </Section>
+
+    <Section heading="16. Agreement on the booking form">
+      <p>Place this tick box, required, just above the payment button:</p>
+      <p>☐ I have read and agree to the Apex Cerebro Consultation Terms and Conditions and the Terms of Service, and I have read the Privacy Policy. I understand that my consultation fee is <strong>non-refundable</strong> and that my consultation is <strong>non-transferable. I understand that my session will be recorded to prepare my written summary</strong>, and I confirm I am booking for business purposes.</p>
     </Section>
   </LegalShell>
 );

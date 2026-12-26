@@ -1,42 +1,42 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { Mail, Clock, ShieldCheck, Sparkles, Video, ArrowRight, CalendarClock } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import IntakeForm from './IntakeForm';
 import BookingFunnel from './BookingFunnel';
+import ExampleDemoVideo from './ExampleDemoVideo';
 
 const bookingOptions = [
   {
     icon: Video,
-    duration: '45-Minute Consultation',
-    url: 'https://calendly.com/ceo-apexcerebro/30min',
+    duration: 'Focused Deep-Dive',
+    length: '45 minutes',
+    url: 'https://calendly.com/ceo-apexcerebro/focused-deep-dive',
     price: '£120',
-    tag: 'Focused deep-dive',
+    tag: '45-minute session',
     desc: 'An automation specialist looks at one task that’s taking up your time and shows you where the quick wins are.',
-    features: ['One problem, looked at in detail', 'Live screen-share walkthrough', 'Action summary sent after the call'],
+    features: ['One task, looked at in detail', 'Live screen-share walkthrough', 'Written action summary emailed within 3 working days'],
+    cta: 'Book my 45-minute session',
   },
   {
     icon: CalendarClock,
-    duration: '90-Minute Strategy Session',
-    url: 'https://calendly.com/ceo-apexcerebro/90-minute-meeting',
+    duration: 'Full Review Strategy Session',
+    length: '90 minutes',
+    url: 'https://calendly.com/ceo-apexcerebro/full-review',
     price: '£250',
-    tag: 'Full review',
-    highlight: true,
+    tag: '90-minute session',
     desc: 'A full review of how you work, plus a prioritised plan of what to automate first.',
-    features: ['Full review of your processes', 'Prioritised automation plan', 'Rough cost & time-saving estimate'],
+    features: ['Full review of your processes', 'Prioritised automation plan', 'Rough cost and time-saving estimate', 'Written plan emailed within 3 working days'],
+    cta: 'Book my 90-minute session',
+    examplePlan: true,
   },
 ];
 
 const ContactPage = () => {
-  const location = useLocation();
-  const initialPackage = location.state?.package || '';
-
   const [funnelSession, setFunnelSession] = useState(null);
   const closeFunnel = useCallback(() => setFunnelSession(null), []);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
-
 
   return (
     <div className="bg-white">
@@ -52,18 +52,19 @@ const ContactPage = () => {
           </div>
           <h1 className="font-display font-bold text-white text-4xl lg:text-6xl leading-tight max-w-3xl mx-auto">Tell us what’s taking up your time.</h1>
           <p className="text-white/65 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-            Book a paid call to get straight to a plan, or send us the details below and we&rsquo;ll come back to you within one business day.
+            Book a paid consultation, or send a question below and we’ll reply within one business day with the session that fits.
           </p>
         </div>
       </section>
 
-      {/* Paid booking options */}
-      <section className="bg-[#F4F6FB] pt-16 lg:pt-24 -mt-10 lg:-mt-16 relative z-10">
+      <ExampleDemoVideo />
+
+      <section className="bg-[#F4F6FB] pt-8 lg:pt-12 pb-8 relative z-10">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mx-auto text-center mb-10">
-            <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">Book a call directly</span>
+            <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">Book a consultation</span>
             <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Pick a paid session</h2>
-            <p className="text-ink/60 mt-3 leading-relaxed">Prefer to jump straight on a call? Choose the session that fits. No forms, no waiting.</p>
+            <p className="text-ink/60 mt-3 leading-relaxed">Choose the session that fits. No forms, no waiting.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {bookingOptions.map((b) => {
@@ -71,12 +72,9 @@ const ContactPage = () => {
               return (
                 <div
                   key={b.duration}
-                  className={`relative flex flex-col rounded-[24px] bg-white p-7 lg:p-8 ${b.highlight ? 'glossy-border feature-card shadow-[0_24px_60px_rgba(0,0,255,0.14)]' : 'border border-black/8 shadow-[0_20px_50px_rgba(2,16,72,0.06)]'}`}
+                  className="relative flex flex-col rounded-[24px] bg-white p-7 lg:p-8 border border-black/8 shadow-[0_20px_50px_rgba(2,16,72,0.06)]"
                   data-testid={`booking-option-${b.price.replace(/[^0-9]/g, '')}`}
                 >
-                  {b.highlight && (
-                    <span className="absolute -top-3 left-8 bg-gradient-to-r from-brand-500 to-brand-700 text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">Most booked</span>
-                  )}
                   <div className="flex items-start justify-between gap-4">
                     <span className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0"><I size={22} /></span>
                     <div className="text-right">
@@ -85,6 +83,7 @@ const ContactPage = () => {
                     </div>
                   </div>
                   <h3 className="font-display font-bold text-ink text-xl mt-5 leading-tight">{b.duration}</h3>
+                  <p className="text-ink/50 text-sm mt-1">{b.length}</p>
                   <p className="text-ink/60 text-[15px] leading-relaxed mt-2">{b.desc}</p>
                   <ul className="mt-5 space-y-2.5 flex-grow">
                     {b.features.map((f) => (
@@ -105,39 +104,46 @@ const ContactPage = () => {
                       e.preventDefault();
                       setFunnelSession({ title: b.duration, price: b.price, url: b.url });
                     }}
-                    className={`mt-7 w-full flex items-center justify-center gap-2 rounded-full py-3.5 font-bold text-[15px] no-underline group transition-all duration-300 ${b.highlight ? 'bg-brand-600 hover:bg-brand-700 text-white' : 'border border-brand-600/50 text-brand-600 hover:bg-brand-600 hover:text-white'}`}
+                    className="mt-7 w-full flex items-center justify-center gap-2 rounded-full py-3.5 font-bold text-[15px] no-underline group transition-all duration-300 bg-brand-600 hover:bg-brand-700 text-white"
                     data-testid={`booking-cta-${b.price.replace(/[^0-9]/g, '')}`}
                   >
-                    Book this session
+                    {b.cta}
                     <ArrowRight size={17} className="transition-transform group-hover:translate-x-1 duration-300" />
                   </a>
+                  {b.examplePlan && (
+                    <a href="/example-plan" className="mt-4 text-center text-sm font-bold text-brand-600 hover:text-brand-700" data-testid="contact-example-plan">
+                      See an example plan
+                    </a>
+                  )}
                 </div>
               );
             })}
           </div>
+          <p className="text-center text-ink/60 mt-6" data-testid="paid-session-note">
+            Paid, non-refundable sessions. Your written summary is emailed within 3 working days.
+          </p>
         </div>
       </section>
 
       <section id="intake-form-section" className="scroll-mt-24 bg-[#F4F6FB] py-16 lg:py-24 relative z-10">
         <div className="max-w-2xl mx-auto text-center mb-10 px-6">
-          <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">Or send the details</span>
-          <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Not ready to book a paid session?</h2>
-          <p className="text-ink/60 mt-3 leading-relaxed">Send us your details below—we&rsquo;ll review your workflow and reply with next steps within 1 business day.</p>
+          <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">Ask a question</span>
+          <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Not sure which session to book?</h2>
+          <p className="text-ink/60 mt-3 leading-relaxed">Tell us a little about your business and we’ll reply within one business day to tell you which session fits best.</p>
         </div>
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Sidebar */}
           <div className="lg:col-span-4">
             <div className="bg-white rounded-[28px] border border-black/8 p-8 shadow-[0_20px_50px_rgba(2,16,72,0.06)] sticky top-28">
               <h3 className="font-display font-bold text-ink text-xl mb-6">What happens next</h3>
               <ul className="space-y-5">
                 {[
-                  { icon: ShieldCheck, t: 'We review your request', d: 'We look at what you’ve told us and check what we can automate.' },
-                  { icon: Sparkles, t: 'You get a tailored outline', d: 'We email a suggested approach and rough cost, usually within a day.' },
-                  { icon: Clock, t: 'You decide', d: 'Move forward on a fixed scope, or not. No pressure, no obligation.' },
-                ].map((x, i) => {
+                  { icon: ShieldCheck, t: 'We read your message.', d: 'We look at what you’ve told us.' },
+                  { icon: Sparkles, t: 'We recommend a session.', d: 'We reply within one business day with the session that suits you, the 45-minute Deep-Dive or the 90-minute Strategy Session.' },
+                  { icon: Clock, t: 'You book when you’re ready.', d: 'No pressure, no obligation.' },
+                ].map((x) => {
                   const I = x.icon;
                   return (
-                    <li key={i} className="flex items-start gap-3.5">
+                    <li key={x.t} className="flex items-start gap-3.5">
                       <span className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0"><I size={19} /></span>
                       <div>
                         <p className="font-bold text-ink text-[15px]">{x.t}</p>
@@ -155,9 +161,8 @@ const ContactPage = () => {
             </div>
           </div>
 
-          {/* Form */}
           <div className="lg:col-span-8">
-            <IntakeForm initialPackage={initialPackage} />
+            <IntakeForm />
           </div>
         </div>
       </section>

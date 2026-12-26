@@ -8,16 +8,16 @@ import WhyUs from './WhyUs';
 
 const values = [
   { icon: Target, title: 'Results, not jargon', body: 'We measure success in hours saved and mistakes avoided, not in technical features.' },
-  { icon: ShieldCheck, title: 'Fixed scope, fixed price', body: 'You know the price and exactly what you’ll get before we start. No surprise invoices.' },
+  { icon: ShieldCheck, title: 'Fixed scope, fixed price', body: 'You know the price and exactly what you’ll get before we start. No surprise invoices. All fees, including any for leaving, are set out in your agreement.' },
   { icon: Gauge, title: 'Simple to use', body: 'We build things that are easy to use day to day, whether it’s just you or a whole department using them.' },
   { icon: LifeBuoy, title: 'Support that sticks around', body: 'We don’t disappear after launch. Your retainer covers ongoing support, fixes and improvements as your business grows.' },
 ];
 
 const stats = [
-  { k: '6', v: 'Core services' },
-  { k: '3', v: 'Platforms we build in · Make, Zapier, n8n' },
-  { k: '1 day', v: 'Typical response time' },
-  { k: '100%', v: 'Fixed-scope pricing' },
+  { k: '45 min', v: 'to find your first automation' },
+  { k: '3 working days', v: 'to get your written plan after the call' },
+  { k: '1 business day', v: 'reply to every enquiry' },
+  { k: '£0', v: 'surprise invoices: every cost agreed before we start' },
 ];
 
 const steps = [

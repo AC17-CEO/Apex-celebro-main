@@ -1,2 +1,4 @@
 /api/support/*  /.netlify/functions/support-api/:splat  200
+/example-plan  /example-plan/index.html  200
+/example-plan/  /example-plan/index.html  200
 /*    /index.html   200

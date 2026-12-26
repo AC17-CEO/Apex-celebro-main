@@ -20,19 +20,25 @@ const PolicyAcceptance = ({ id, checked, onChange, error, includeConsultationTer
         data-testid={`${id}-checkbox`}
       />
       <p className="text-sm text-ink/75 leading-relaxed">
-        <label htmlFor={id} className="cursor-pointer">I have read and accept the </label>
-        <a href="/terms" {...linkProps}>Terms of Service</a>
         {includeConsultationTerms ? (
           <>
-            {', the '}
+            <label htmlFor={id} className="cursor-pointer">I have read and agree to the Apex Cerebro </label>
             <a href="/consultation-terms" {...linkProps}>Consultation Terms and Conditions</a>
             {' and the '}
+            <a href="/terms" {...linkProps}>Terms of Service</a>
+            {', and I have read the '}
+            <a href="/privacy" {...linkProps}>Privacy Policy</a>
+            . I understand that my consultation fee is non-refundable and that my consultation is non-transferable. I understand that my session will be recorded to prepare my written summary, and I confirm I am booking for business purposes.
           </>
         ) : (
-          <>{' '}and{' '}</>
+          <>
+            <label htmlFor={id} className="cursor-pointer">I have read and accept the </label>
+            <a href="/terms" {...linkProps}>Terms of Service</a>
+            {' and '}
+            <a href="/privacy" {...linkProps}>Privacy Policy</a>
+            .
+          </>
         )}
-        <a href="/privacy" {...linkProps}>Privacy Policy</a>
-        .
       </p>
     </div>
     {error && <p className="text-sm text-red-600" role="alert">{error}</p>}

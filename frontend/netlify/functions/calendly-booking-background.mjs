@@ -66,7 +66,7 @@ function toBooking(p) {
   };
 }
 
-// The deck is designed for the £120 45-Minute Consultation (Calendly link /30min).
+// The deck is designed for the £120 45-minute Focused Deep-Dive (Calendly link /focused-deep-dive).
 // Match on any of: a 45-minute slot, "45" in the event name, or a £120 payment.
 const is45MinuteSession = (b) => b.minutes === 45 || /\b45\b/.test(b.meetingType) || b.amount === 120;
 

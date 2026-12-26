@@ -2,10 +2,12 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Hero from './Hero';
+import ExampleDemoVideo from './ExampleDemoVideo';
+import StartHere from './StartHere';
 import Highlights from './Highlights';
 import Problem from './Problem';
 import ServicesPreview from './ServicesPreview';
-import Pricing from './Pricing';
+import BuildFromLine from './BuildFromLine';
 import CTABand from './CTABand';
 import Footer from './Footer';
 
@@ -23,10 +25,12 @@ const Home = () => {
     <div className="bg-white">
       <Navbar />
       <Hero />
+      <ExampleDemoVideo />
+      <StartHere />
       <Highlights />
       <Problem />
       <ServicesPreview />
-      <Pricing />
+      <BuildFromLine />
       <CTABand />
       <Footer />
     </div>

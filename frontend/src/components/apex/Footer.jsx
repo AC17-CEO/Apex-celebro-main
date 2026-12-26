@@ -1,21 +1,13 @@
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { services } from './ServicesData';
 import Logo from './Logo';
 
 const Footer = () => {
   const navigate = useNavigate();
-  const location = useLocation();
 
-  const goPricing = () => {
-    if (location.pathname === '/') {
-      document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/');
-      setTimeout(() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' }), 350);
-    }
-  };
+  const goPricing = () => navigate('/pricing');
 
   return (
     <footer className="bg-ink text-white pt-20 pb-10">
@@ -54,7 +46,9 @@ const Footer = () => {
         </div>
 
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/40 gap-3">
-          <p>&copy; {new Date().getFullYear()} APEX CEREBRO. All rights reserved.</p>
+          <p className="max-w-3xl text-center md:text-left leading-relaxed">
+            &copy; {new Date().getFullYear()} Apex Cerebro Ltd. Registered in England and Wales, company no. 17145571. Registered office: 71–75 Shelton Street, London WC2H 9JQ. ICO registration ZC132664.
+          </p>
           <div className="flex flex-wrap justify-center gap-6">
             <button onClick={() => navigate('/privacy')} className="hover:text-white transition-colors">Privacy Policy</button>
             <button onClick={() => navigate('/terms')} className="hover:text-white transition-colors">Terms</button>

@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, ChevronDown, Info, HelpCircle } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { services } from './ServicesData';
 import Logo from './Logo';
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobServices, setMobServices] = useState(false);
@@ -20,10 +19,7 @@ const Navbar = () => {
 
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : 'unset'; }, [open]);
 
-  const goPricing = () => {
-    if (location.pathname === '/') document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
-    else { navigate('/'); setTimeout(() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' }), 350); }
-  };
+  const goPricing = () => navigate('/pricing');
 
   const pill = scrolled
     ? 'bg-white/85 backdrop-blur-xl shadow-[0_12px_40px_rgba(2,16,72,0.14)] border border-black/5'
@@ -100,7 +96,7 @@ const Navbar = () => {
 
           <div className="hidden lg:flex items-center">
             <button onClick={() => navigate('/contact')} className={`px-6 py-2.5 rounded-full font-bold text-[14px] flex items-center gap-2 group transition-all duration-300 ${cta} ${scrolled ? 'glossy-border feature-card overflow-hidden' : ''}`} data-testid="nav-book-btn">
-              Book a Call
+              Book your consultation
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1 duration-300" />
             </button>
           </div>
@@ -130,7 +126,7 @@ const Navbar = () => {
             <button key={x.l} onClick={() => { setOpen(false); setTimeout(x.f, 60); }} className="w-full text-left py-6 text-2xl font-display font-semibold text-white border-b border-white/10 hover:text-brand-400 transition-colors">{x.l}</button>
           ))}
           <button onClick={() => { setOpen(false); setTimeout(() => navigate('/contact'), 60); }} className="mt-10 w-full bg-brand-600 text-white py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3 active:scale-95 transition-transform">
-            Book a Call <ArrowRight size={22} />
+            Book your consultation <ArrowRight size={22} />
           </button>
         </div>
       </div>
