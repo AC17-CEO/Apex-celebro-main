@@ -24,7 +24,7 @@ const ExampleDemoVideo = ({ tone = 'light' }) => {
             See an example automation run.
           </h2>
           <p className={`mt-4 leading-relaxed ${dark ? 'text-white/65' : 'text-ink/65'}`}>
-            Example only. This 53-second demo follows a made-up 9:47pm enquiry through five steps: the form, an instant reply, a booking, saved details and a morning alert. The captions carry the story with the sound off.
+            Example only. This 45-second demo follows a made-up 9:47pm enquiry through five steps: the form, an instant reply, a booking, saved details and a morning alert. The captions carry the story with the sound off.
           </p>
         </div>
         <div className="max-w-4xl mx-auto overflow-hidden rounded-[24px] border border-black/8 shadow-[0_24px_60px_rgba(2,16,72,0.12)] bg-ink">
