@@ -1,17 +1,19 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Mail, Clock, ShieldCheck, Sparkles, Video, ArrowRight, CalendarClock } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import IntakeForm from './IntakeForm';
 import BookingFunnel from './BookingFunnel';
 import ExampleDemoVideo from './ExampleDemoVideo';
+import { BOOKING_SESSIONS, getBookingSession, toFunnelSession } from './bookingSessions';
 
 const bookingOptions = [
   {
     icon: Video,
     duration: 'Focused Deep-Dive',
     length: '45 minutes',
-    url: 'https://calendly.com/ceo-apexcerebro/focused-deep-dive',
+    url: BOOKING_SESSIONS[45].url,
     price: '£120',
     tag: '45-minute session',
     desc: 'An automation specialist looks at one task that’s taking up your time and shows you where the quick wins are.',
@@ -22,7 +24,7 @@ const bookingOptions = [
     icon: CalendarClock,
     duration: 'Full Review Strategy Session',
     length: '90 minutes',
-    url: 'https://calendly.com/ceo-apexcerebro/full-review',
+    url: BOOKING_SESSIONS[90].url,
     price: '£250',
     tag: '90-minute session',
     desc: 'A full review of how you work, plus a prioritised plan of what to automate first.',
@@ -33,10 +35,22 @@ const bookingOptions = [
 ];
 
 const ContactPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [funnelSession, setFunnelSession] = useState(null);
-  const closeFunnel = useCallback(() => setFunnelSession(null), []);
+
+  const closeFunnel = useCallback(() => {
+    setFunnelSession(null);
+    if (searchParams.get('session')) {
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  useEffect(() => {
+    const session = getBookingSession(searchParams.get('session'));
+    if (session) setFunnelSession(toFunnelSession(session));
+  }, [searchParams]);
 
   return (
     <div className="bg-white">

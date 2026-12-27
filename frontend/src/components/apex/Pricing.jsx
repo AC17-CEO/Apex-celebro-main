@@ -1,12 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { BOOKING_SESSIONS } from './bookingSessions';
 
 const sessions = [
   {
     name: 'Focused Deep-Dive',
     length: '45 minutes',
     price: '£120',
+    session: BOOKING_SESSIONS[45],
     gets: 'One task looked at in detail, live screen-share, written action summary within 3 working days',
     cta: 'Book my 45-minute session',
   },
@@ -14,6 +15,7 @@ const sessions = [
     name: 'Full Review Strategy Session',
     length: '90 minutes',
     price: '£250',
+    session: BOOKING_SESSIONS[90],
     gets: 'Full review of your processes, prioritised automation plan, value and investment estimate, written plan within 3 working days',
     cta: 'Book my 90-minute session',
   },
@@ -43,7 +45,6 @@ const plans = [
 ];
 
 const Pricing = () => {
-  const navigate = useNavigate();
   const trackRef = useRef(null);
   const [slide, setSlide] = useState(0);
   const onScroll = () => {
@@ -88,13 +89,18 @@ const Pricing = () => {
                   <p className="font-display font-bold text-white text-3xl">{session.price}</p>
                 </div>
                 <p className="text-white/70 mt-4 leading-relaxed">{session.gets}</p>
-                <button
-                  onClick={() => navigate('/contact')}
-                  className="mt-6 w-full flex items-center justify-center gap-2 rounded-full py-3.5 font-bold text-[15px] bg-brand-600 hover:bg-brand-700 text-white transition-colors"
+                <a
+                  href={session.session.contactPath}
+                  data-calendly-booking=""
+                  data-calendly-url={session.session.url}
+                  data-booking-name={session.name}
+                  data-booking-value={session.price.replace(/[^0-9]/g, '')}
+                  className="mt-6 w-full flex items-center justify-center gap-2 rounded-full py-3.5 font-bold text-[15px] no-underline bg-brand-600 hover:bg-brand-700 text-white transition-colors"
+                  data-testid={`pricing-booking-cta-${session.price.replace(/[^0-9]/g, '')}`}
                 >
                   {session.cta}
                   <ArrowRight size={17} />
-                </button>
+                </a>
               </div>
             ))}
           </div>
