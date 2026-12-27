@@ -1,48 +1,31 @@
-import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import CTABand from './CTABand';
-import { services } from './ServicesData';
-import ServiceCard from './ServiceCard';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import SitePage from './SitePage';
+import ServicesShowcase from './ServicesShowcase';
+import { SERVICES } from './designData';
 
-const ServicesPage = () => {
-  const navigate = useNavigate();
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-
-  return (
-    <div className="bg-white">
-      <Navbar />
-
-      <section className="relative bg-ink overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
-        <div className="absolute -top-40 right-1/4 w-[700px] h-[700px] rounded-full bg-brand-600/20 blur-[140px] pointer-events-none"></div>
-        <div className="absolute inset-0 opacity-[0.10] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0)', backgroundSize: '42px 42px' }}></div>
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-1.5 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
-            <span className="text-white/85 text-[11px] font-semibold tracking-[0.22em] uppercase">Our Services</span>
-          </div>
-          <h1 className="font-display font-bold text-white text-4xl lg:text-6xl leading-tight max-w-4xl mx-auto">Six ways we take work off your plate.</h1>
-          <p className="text-white/65 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-            From one simple automation to larger projects, each service is built around the tools you already use and the tasks that take up most of your time.
-          </p>
+const ServicesPage = () => (
+  <SitePage page="services" lightNav closer className="w2b">
+    <article data-page="services" className="w2b">
+      <section className="hero navy sub0">
+        <h1>Six ways we take work off your plate.</h1>
+        <p className="lead">From one simple automation to larger projects, each service is built around the tools you already use and the tasks that take up most of your time.</p>
+      </section>
+      <ServicesShowcase />
+      <section className="wrap">
+        <h2>Take a closer look.</h2>
+        <div className="lineup" id="lineup">
+          {SERVICES.map((s, i) => (
+            <Link key={s.slug} to={`/services/${s.slug}`}>
+              <img src={`/img/${i + 1}.jpg`} alt="" loading="lazy" />
+              <h3>{s.name}</h3>
+              <p>{s.line}</p>
+            </Link>
+          ))}
         </div>
       </section>
-
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s) => (
-              <ServiceCard key={s.id} s={s} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CTABand />
-      <Footer />
-    </div>
-  );
-};
+    </article>
+  </SitePage>
+);
 
 export default ServicesPage;

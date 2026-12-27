@@ -1,18 +1,11 @@
-import React, { useEffect } from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
+import React from 'react';
+import SitePage from './SitePage';
 import Pricing from './Pricing';
 
-const PricingPage = () => {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-
-  return (
-    <div className="bg-white">
-      <Navbar />
-      <Pricing />
-      <Footer />
-    </div>
-  );
-};
+const PricingPage = () => (
+  <SitePage page="pricing">
+    <Pricing />
+  </SitePage>
+);
 
 export default PricingPage;

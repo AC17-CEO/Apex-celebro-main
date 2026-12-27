@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Mail } from 'lucide-react
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Checkbox } from '../ui/checkbox';
-import { trackMetaLead } from '../../lib/metaPixel';
+import { trackMetaContact } from '../../lib/metaPixel';
 import PolicyAcceptance from './PolicyAcceptance';
 
 const BOTTLENECKS = [
@@ -83,7 +83,7 @@ const IntakeForm = () => {
       if (!res.ok) throw new Error(`Form submission failed (${res.status})`);
 
       submittedRef.current = true;
-      trackMetaLead({
+      trackMetaContact({
         content_name: 'Consultation intake',
       });
       setSubmitted(true);
@@ -111,7 +111,7 @@ const IntakeForm = () => {
   }
 
   return (
-    <form name={FORM_NAME} method="POST" onSubmit={submit} className="bg-white rounded-[28px] border border-black/8 p-7 sm:p-10 shadow-[0_20px_60px_rgba(2,16,72,0.08)] space-y-7" noValidate data-testid="intake-form">
+    <form name={FORM_NAME} method="POST" onSubmit={submit} className="card white space-y-7" noValidate data-testid="intake-form">
       <input type="hidden" name="form-name" value={FORM_NAME} />
       <p className="hidden" aria-hidden="true">
         <label>

@@ -77,7 +77,7 @@ const buildCalendlyUrl = (base, a, d) => {
     embed_domain: window.location.host,
     embed_type: 'Inline',
     hide_gdpr_banner: '1',
-    primary_color: '0000ff',
+    primary_color: '0014fd',
     name: d.name,
     email: d.email,
     a1: summary,

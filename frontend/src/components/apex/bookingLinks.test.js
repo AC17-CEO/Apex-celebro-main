@@ -14,16 +14,16 @@ describe('booking funnel entry points', () => {
     expect(source).toContain("searchParams.get('session')");
     expect(source).toContain('Book my 45-minute session');
     expect(source).toContain('Book my 90-minute session');
-    expect(source).toContain('data-calendly-booking=""');
-    expect(source).toContain('preventDefault');
+    expect(source).toContain('type="button"');
+    expect(source).not.toContain('href={b.url}');
+    expect(source).not.toContain('https://calendly.com/ceo-apexcerebro/focused-deep-dive');
   });
 
-  test('pricing 45- and 90-minute buttons open the contact funnel for the chosen session', () => {
+  test('pricing 45- and 90-minute buttons open the booking funnel for the chosen session', () => {
     const source = readSource('Pricing.jsx');
 
-    expect(source).toContain('BOOKING_SESSIONS[45]');
-    expect(source).toContain('BOOKING_SESSIONS[90]');
-    expect(source).toContain('href={session.session.contactPath}');
+    expect(source).toContain('openSession(45)');
+    expect(source).toContain('openSession(90)');
     expect(source).toContain('Book my 45-minute session');
     expect(source).toContain('Book my 90-minute session');
     expect(source).not.toContain("navigate('/contact')");
@@ -39,17 +39,17 @@ describe('booking funnel entry points', () => {
   });
 
   test('home and example-plan 45/90 booking buttons enter the same contact funnel', () => {
-    const hero = readSource('Hero.jsx');
+    const home = readSource('Home.jsx');
     const examplePlan = readSource('ExamplePlanPage.jsx');
     const navbar = readSource('Navbar.jsx');
 
-    expect(hero).toContain('href="/contact?session=45"');
-    expect(hero).toContain('Book a 45-minute Deep-Dive: £120');
+    expect(home).toContain('openSession(45)');
+    expect(home).toContain('Book a 45-minute Deep-Dive: £120');
     expect(examplePlan).toContain('href="/contact?session=90"');
     expect(examplePlan).toContain('href="/contact?session=45"');
     expect(examplePlan).toContain('Book the 90-minute Strategy Session');
     expect(examplePlan).toContain('Book the 45-minute Deep-Dive');
-    expect(navbar).toContain("navigate('/contact')");
+    expect(navbar).toContain('to="/contact"');
     expect(navbar).toContain('Book your consultation');
   });
 });

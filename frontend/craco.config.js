@@ -73,6 +73,7 @@ let webpackConfig = {
   eslint: {
     configure: {
       extends: ["plugin:react-hooks/recommended"],
+      ignorePatterns: ["apex-backup-pre-redesign/**"],
       rules: {
         "react-hooks/rules-of-hooks": "error",
         "react-hooks/exhaustive-deps": "warn",
@@ -102,6 +103,13 @@ let webpackConfig = {
       if (config.enableHealthCheck && healthPluginInstance) {
         webpackConfig.plugins.push(healthPluginInstance);
       }
+      webpackConfig.module.rules.forEach((rule) => {
+        if (rule.oneOf) {
+          rule.oneOf.forEach((one) => {
+            if (one.exclude && !Array.isArray(one.exclude)) one.exclude = [one.exclude];
+          });
+        }
+      });
       return webpackConfig;
     },
   },
