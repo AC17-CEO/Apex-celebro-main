@@ -144,8 +144,10 @@ const HeroVideoSlider = () => {
     event.stopPropagation();
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !video.muted;
-    setMuted(video.muted);
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    if (!nextMuted) video.volume = 1;
+    setMuted(nextMuted);
   };
 
   const goTo = (index) => {
@@ -199,6 +201,8 @@ const HeroVideoSlider = () => {
                         className="relative h-full min-h-0 min-w-0 shrink-0 grow-0 basis-full cursor-pointer overflow-hidden"
                         onClick={isActive ? togglePlay : undefined}
                         onMouseMove={isActive ? revealChrome : undefined}
+                        onPointerMove={isActive ? revealChrome : undefined}
+                        onPointerDown={isActive ? revealChrome : undefined}
                         data-testid="hero-slide-1"
                         aria-hidden={!isActive}
                       >
@@ -214,33 +218,35 @@ const HeroVideoSlider = () => {
                         />
 
                         {isActive && (
-                          <div
-                            className={`absolute inset-0 z-20 transition-opacity duration-300 ${chromeVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-                            onMouseEnter={revealChrome}
-                            onFocusCapture={revealChrome}
-                          >
-                            <button
-                              type="button"
-                              onClick={(event) => {
-                                event.stopPropagation();
-                                togglePlay();
-                              }}
-                              className={`absolute bottom-3.5 left-3.5 h-9 w-9 sm:bottom-4 sm:left-4 sm:h-10 sm:w-10 ${frostedCircle}`}
-                              aria-label={playing ? 'Pause video' : 'Play video'}
-                              data-testid="hero-video-card-play"
+                          <>
+                            <div
+                              className={`absolute inset-0 z-20 transition-opacity duration-300 ${chromeVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                              onMouseEnter={revealChrome}
+                              onFocusCapture={revealChrome}
                             >
-                              {playing ? <Pause size={15} /> : <Play size={15} className="ml-0.5" fill="currentColor" />}
-                            </button>
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  togglePlay();
+                                }}
+                                className={`absolute bottom-3.5 left-3.5 h-9 w-9 sm:bottom-4 sm:left-4 sm:h-10 sm:w-10 ${frostedCircle}`}
+                                aria-label={playing ? 'Pause video' : 'Play video'}
+                                data-testid="hero-video-card-play"
+                              >
+                                {playing ? <Pause size={15} /> : <Play size={15} className="ml-0.5" fill="currentColor" />}
+                              </button>
+                            </div>
                             <button
                               type="button"
                               onClick={toggleSound}
-                              className={`absolute bottom-3.5 right-3.5 h-9 w-9 sm:bottom-4 sm:right-4 sm:h-10 sm:w-10 ${frostedCircle}`}
+                              className={`absolute bottom-3.5 right-3.5 z-30 h-9 w-9 sm:bottom-4 sm:right-4 sm:h-10 sm:w-10 ${frostedCircle}`}
                               aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
                               data-testid="hero-video-sound"
                             >
                               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
                             </button>
-                          </div>
+                          </>
                         )}
                       </div>
                     );

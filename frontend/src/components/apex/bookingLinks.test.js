@@ -29,6 +29,15 @@ describe('booking funnel entry points', () => {
     expect(source).not.toContain("navigate('/contact')");
   });
 
+  test('funnel last step requires a business name before Choose a time enables', () => {
+    const source = readSource('BookingFunnel.jsx');
+
+    expect(source).toContain("ph: 'Business name *'");
+    expect(source).not.toContain('Business name (optional)');
+    expect(source).toContain('details.company.trim().length > 0');
+    expect(source).toContain('details.name.trim().length > 1 && emailOk && details.company.trim().length > 0 && details.acceptedPolicies');
+  });
+
   test('home and example-plan 45/90 booking buttons enter the same contact funnel', () => {
     const hero = readSource('Hero.jsx');
     const examplePlan = readSource('ExamplePlanPage.jsx');
