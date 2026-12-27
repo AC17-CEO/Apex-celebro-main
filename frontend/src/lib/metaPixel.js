@@ -95,14 +95,8 @@ export function trackMetaBookingClick(meta = {}) {
     content_name,
     ...(meta.value ? { value: meta.value, currency: meta.currency || 'GBP' } : {}),
   };
-  const leadParams = {
-    content_name,
-    content_category: 'booking_click',
-  };
 
-  const scheduleOk = trackMetaEvent('Schedule', scheduleParams);
-  const leadOk = trackMetaEvent('Lead', leadParams);
-  return scheduleOk && leadOk;
+  return trackMetaEvent('Schedule', scheduleParams);
 }
 
 function isTrackablePointerClick(event) {

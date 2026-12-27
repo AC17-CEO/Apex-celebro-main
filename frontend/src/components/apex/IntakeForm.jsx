@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Mail } from 'lucide-react
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Checkbox } from '../ui/checkbox';
-import { trackMetaLead } from '../../lib/metaPixel';
+import { trackMetaEvent } from '../../lib/metaPixel';
 import PolicyAcceptance from './PolicyAcceptance';
 
 const BOTTLENECKS = [
@@ -83,7 +83,7 @@ const IntakeForm = () => {
       if (!res.ok) throw new Error(`Form submission failed (${res.status})`);
 
       submittedRef.current = true;
-      trackMetaLead({
+      trackMetaEvent('Contact', {
         content_name: 'Consultation intake',
       });
       setSubmitted(true);
