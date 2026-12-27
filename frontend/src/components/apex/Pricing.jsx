@@ -28,7 +28,7 @@ const plans = [
   {
     name: 'Multi-System Solution', price: '£15,000', cadence: 'One-Time Build', retainer: '£7,000', bestFor: 'Several connected workflows, AI agent or chatbot',
     tagline: 'Connect and automate across your whole stack.',
-    features: ['Multi-step automation suite', 'Unlimited app integrations', 'AI agent / chatbot included', 'Document intelligence pipeline', 'Dedicated automation engineer', 'Live walkthrough before launch', 'Monthly retainer support included'],
+    features: ['Multi-step automation suite', 'Connects all the apps you use', 'AI agent / chatbot included', 'Document intelligence pipeline', 'Dedicated automation engineer', 'Live walkthrough before launch', 'Monthly retainer support included'],
   },
   {
     name: 'Enterprise', price: '£35,000', cadence: 'Scoped Engagement', retainer: '£15,000', bestFor: 'Rollout across departments, with training and a security review',

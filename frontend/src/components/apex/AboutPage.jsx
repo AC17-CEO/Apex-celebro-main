@@ -46,7 +46,7 @@ const AboutPage = () => {
             We turn repetitive tasks into systems that run themselves.
           </h1>
           <p className="text-white/65 text-lg mt-6 max-w-2xl mx-auto leading-relaxed">
-            APEX CEREBRO is an AI automation consultancy for freelancers, small businesses and large companies alike. Anyone tired of losing hours to admin and paperwork.
+            APEX CEREBRO is an AI automation consultancy for businesses of every size, from sole traders to large companies. Anyone tired of losing hours to admin and paperwork.
           </p>
         </div>
       </section>
