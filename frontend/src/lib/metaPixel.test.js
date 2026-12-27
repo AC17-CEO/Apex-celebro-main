@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import {
   attachCalendlyBookingClickTracking,
   getCalendlyBookingMeta,
@@ -8,6 +10,23 @@ import {
   trackMetaLead,
   trackMetaPageView,
 } from './metaPixel';
+
+function readFrontendSource(relativePath) {
+  return fs.readFileSync(path.join(__dirname, '..', relativePath), 'utf8');
+}
+
+function collectSourceFiles(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === 'build') continue;
+      collectSourceFiles(fullPath, files);
+    } else if (/\.(js|jsx|mjs|html)$/.test(entry.name) && !/\.test\.(js|jsx|mjs)$/.test(entry.name)) {
+      files.push(fullPath);
+    }
+  }
+  return files;
+}
 
 describe('metaPixel helpers', () => {
   const originalFbq = window.fbq;
@@ -77,18 +96,16 @@ describe('Calendly booking click tracking', () => {
     });
   });
 
-  test('fires Schedule and Lead once for a booking click', () => {
+  test('fires Schedule once for a booking click and never fires Lead', () => {
     window.fbq = jest.fn();
     expect(trackMetaBookingClick({ content_name: '45-Minute Consultation', value: 120, currency: 'GBP' })).toBe(true);
-    expect(window.fbq).toHaveBeenNthCalledWith(1, 'track', 'Schedule', {
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
       content_name: '45-Minute Consultation',
       value: 120,
       currency: 'GBP',
     });
-    expect(window.fbq).toHaveBeenNthCalledWith(2, 'track', 'Lead', {
-      content_name: '45-Minute Consultation',
-      content_category: 'booking_click',
-    });
+    expect(window.fbq.mock.calls.some((call) => call[1] === 'Lead')).toBe(false);
   });
 
   test('attaches to Calendly links and marked booking CTAs', () => {
@@ -106,28 +123,21 @@ describe('Calendly booking click tracking', () => {
     document.getElementById('cta').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     document.getElementById('other').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
 
-    expect(window.fbq).toHaveBeenCalledTimes(6);
+    expect(window.fbq).toHaveBeenCalledTimes(3);
     expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
       content_name: '45-Minute Consultation',
       value: 120,
       currency: 'GBP',
-    });
-    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', {
-      content_name: '45-Minute Consultation',
-      content_category: 'booking_click',
     });
     expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
       content_name: '90-Minute Strategy Session',
       value: 250,
       currency: 'GBP',
     });
-    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', {
-      content_name: '90-Minute Strategy Session',
-      content_category: 'booking_click',
-    });
+    expect(window.fbq.mock.calls.some((call) => call[1] === 'Lead')).toBe(false);
   });
 
-  test('does not double-fire Schedule or Lead for one click', () => {
+  test('does not double-fire Schedule for one click and never fires Lead', () => {
     window.fbq = jest.fn();
     document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" target="_blank">Book</a>';
     detach = attachCalendlyBookingClickTracking();
@@ -137,7 +147,13 @@ describe('Calendly booking click tracking', () => {
     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
 
-    expect(window.fbq).toHaveBeenCalledTimes(2);
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
+      content_name: '45-Minute Consultation',
+      value: 120,
+      currency: 'GBP',
+    });
+    expect(window.fbq.mock.calls.some((call) => call[1] === 'Lead')).toBe(false);
   });
 
   test('tracks middle-click without blocking the new tab', () => {
@@ -148,7 +164,8 @@ describe('Calendly booking click tracking', () => {
     const event = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
     document.getElementById('consult').dispatchEvent(event);
 
-    expect(window.fbq).toHaveBeenCalledTimes(2);
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq.mock.calls.some((call) => call[1] === 'Lead')).toBe(false);
     expect(event.defaultPrevented).toBe(false);
   });
 
@@ -198,5 +215,40 @@ describe('Calendly booking click tracking', () => {
     const metaEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, metaKey: true });
     document.getElementById('consult').dispatchEvent(metaEvent);
     expect(metaEvent.defaultPrevented).toBe(false);
+  });
+});
+
+describe('Lead fires only after a completed paid Calendly booking', () => {
+  test('intake form submissions track Contact and never Lead', () => {
+    const source = readFrontendSource('components/apex/IntakeForm.jsx');
+    expect(source).toContain("trackMetaEvent('Contact'");
+    expect(source).not.toContain('trackMetaLead');
+    expect(source).not.toContain("'Lead'");
+  });
+
+  test('BookingFunnel fires Lead only inside the calendly.event_scheduled handler', () => {
+    const source = readFrontendSource('components/apex/BookingFunnel.jsx');
+    const scheduledIndex = source.indexOf("e.data?.event === 'calendly.event_scheduled'");
+    const leadIndex = source.indexOf('trackMetaLead(');
+    expect(scheduledIndex).toBeGreaterThan(-1);
+    expect(leadIndex).toBeGreaterThan(scheduledIndex);
+    expect(source.slice(scheduledIndex, leadIndex + 20)).toContain('trackMetaLead(');
+    expect(source.split('trackMetaLead(').length - 1).toBe(1);
+  });
+
+  test('no other frontend source fires a Meta Lead event', () => {
+    const frontendRoot = path.join(__dirname, '..', '..');
+    const offenders = collectSourceFiles(frontendRoot).filter((file) => {
+      const source = fs.readFileSync(file, 'utf8');
+      const relative = path.relative(frontendRoot, file);
+      if (relative === path.join('src', 'lib', 'metaPixel.js')) {
+        return /trackMetaEvent\(\s*['"]Lead['"]/.test(source.replace(/export function trackMetaLead[\s\S]*?\n\}/, ''));
+      }
+      if (relative === path.join('src', 'components', 'apex', 'BookingFunnel.jsx')) {
+        return false;
+      }
+      return /trackMetaLead\s*\(|fbq\(\s*['"]track['"]\s*,\s*['"]Lead['"]/.test(source);
+    });
+    expect(offenders).toEqual([]);
   });
 });
