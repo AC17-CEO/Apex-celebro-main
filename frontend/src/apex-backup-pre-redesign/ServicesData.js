@@ -1,0 +1,111 @@
+import { Workflow, Bot, ScanText, TrendingUp, BarChart3, Cable } from 'lucide-react';
+
+export const SERVICE_IMAGES = {
+  workflow: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1600',
+  chatbots: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=1600',
+  documents: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1600',
+  crm: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=1600',
+  reporting: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1600',
+  integrations: 'https://images.unsplash.com/photo-1587440871875-191322ee64b0?auto=format&fit=crop&q=80&w=1600',
+};
+
+export const services = [
+  {
+    id: 'workflow-automation',
+    title: 'Workflow Automation',
+    icon: Workflow,
+    tile: 'bg-brand-50 text-brand-600',
+    image: SERVICE_IMAGES.workflow,
+    description: 'We connect the apps you already use so repetitive tasks, like copying details from one place to another, happen automatically.',
+    intro: 'Most businesses use several apps that don’t talk to each other, so someone ends up copying information between them. We look at the tasks you repeat most and set them up to run automatically using tools like Make, Zapier or n8n.',
+    points: [
+      'Automations built in Make, Zapier or n8n',
+      'Alerts if something goes wrong, so nothing fails silently',
+      'Clear instructions so you can manage it yourself',
+    ],
+    outcome: 'Less time copying and pasting, more time for the work that matters.',
+    ctaHeading: 'Ready to automate your repetitive tasks?',
+  },
+  {
+    id: 'ai-chatbots-agents',
+    title: 'AI Chatbots & Agents',
+    icon: Bot,
+    tile: 'bg-brand-100 text-brand-600',
+    image: SERVICE_IMAGES.chatbots,
+    description: 'AI assistants that answer common customer questions, collect enquiry details and pass anything complex on to you.',
+    intro: 'We set up an AI assistant that learns from your own information, such as your website, FAQs and documents, so it answers in your words. It handles the routine questions and hands anything tricky over to a real person, with the full conversation attached.',
+    points: [
+      'Answers common questions using your own information',
+      'Collects enquiry details outside working hours',
+      'Passes complex conversations to a real person',
+    ],
+    outcome: 'Customers get a quick reply, even when you’re busy.',
+    ctaHeading: 'Ready to set up your AI assistant?',
+  },
+  {
+    id: 'document-intelligence',
+    title: 'Document Intelligence',
+    icon: ScanText,
+    tile: 'bg-brand-100 text-brand-600',
+    image: SERVICE_IMAGES.documents,
+    description: 'AI that reads invoices, receipts, contracts and forms, picks out the details you need and saves them where they belong.',
+    intro: 'If you spend time typing information from invoices, contracts or forms into spreadsheets or other apps, we can set up AI to read those documents and copy the key details across for you.',
+    points: [
+      'Reads invoices, receipts, contracts, forms and emails',
+      'Checks the details and flags anything that looks wrong',
+      'Saves the information into the apps you already use',
+    ],
+    outcome: 'Far less typing and fewer costly mistakes.',
+    ctaHeading: 'Ready to cut down on paperwork?',
+  },
+  {
+    id: 'crm-sales-automation',
+    title: 'CRM & Sales Automation',
+    icon: TrendingUp,
+    tile: 'bg-brand-100 text-brand-600',
+    image: SERVICE_IMAGES.crm,
+    description: 'Keep track of every lead and customer automatically, with follow-ups sent on time and your contact list kept up to date.',
+    intro: 'A CRM is simply a system for keeping track of your customers and leads. We set yours up so new enquiries are added automatically, follow-up emails go out on time and your records stay up to date across your tools.',
+    points: [
+      'New leads added and organised automatically',
+      'Follow-up reminders and emails sent on schedule',
+      'Customer details kept in sync across your tools',
+    ],
+    outcome: 'Fewer missed opportunities and less chasing.',
+    ctaHeading: 'Ready to automate your CRM & sales?',
+  },
+  {
+    id: 'reporting-analytics',
+    title: 'Reporting & Analytics',
+    icon: BarChart3,
+    tile: 'bg-brand-50 text-brand-600',
+    image: SERVICE_IMAGES.reporting,
+    description: 'Your key numbers gathered into one simple dashboard that updates itself. No more building spreadsheets by hand.',
+    intro: 'Instead of pulling figures from different apps into a spreadsheet every week, we set up a dashboard that collects them for you and keeps them up to date.',
+    points: [
+      'One dashboard showing the numbers that matter to you',
+      'Regular reports sent straight to your inbox',
+      'Figures pulled directly from the tools you use',
+    ],
+    outcome: 'Up-to-date numbers whenever you need them.',
+    ctaHeading: 'Ready to automate your reporting?',
+  },
+  {
+    id: 'custom-integrations',
+    title: 'Custom Integrations',
+    icon: Cable,
+    tile: 'bg-brand-50 text-brand-600',
+    image: SERVICE_IMAGES.integrations,
+    description: 'When your apps don’t connect on their own, we build a custom link between them so information flows automatically.',
+    intro: 'Some apps, especially older or specialist ones, don’t have a ready-made way to connect. When that’s the case, we build a custom connection so your tools can share information without you copying it across.',
+    points: [
+      'Custom connections for specialist or older software',
+      'Secure, monitored, and set up to retry if something fails',
+      'Built around the way you already work',
+    ],
+    outcome: 'All your tools working together as one.',
+    ctaHeading: 'Ready to connect your tools?',
+  },
+];
+
+export const getService = (id) => services.find((s) => s.id === id) || services[0];

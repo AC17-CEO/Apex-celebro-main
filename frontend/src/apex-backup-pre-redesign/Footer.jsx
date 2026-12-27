@@ -1,0 +1,65 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Mail } from 'lucide-react';
+import { services } from './ServicesData';
+import Logo from './Logo';
+
+const Footer = () => {
+  const navigate = useNavigate();
+
+  const goPricing = () => navigate('/pricing');
+
+  return (
+    <footer className="bg-ink text-white pt-20 pb-10">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          <div className="lg:col-span-4">
+            <div className="mb-5">
+              <Logo variant="light" size="lg" />
+            </div>
+            <p className="text-white/55 max-w-sm leading-relaxed">
+              Simple AI tools and automations that take repetitive admin off your plate, so you can focus on the work that matters.
+            </p>
+          </div>
+
+          <div className="lg:col-span-4 lg:col-start-6">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white/40 mb-5">Services</h4>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-white/70">
+              {services.map((s) => (
+                <li key={s.id}><button onClick={() => navigate(`/services/${s.id}`)} className="hover:text-brand-300 transition-colors text-left">{s.title}</button></li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white/40 mb-5">Company</h4>
+            <ul className="space-y-3 text-white/70">
+              <li><button onClick={() => navigate('/services')} className="hover:text-brand-300 transition-colors">All Services</button></li>
+              <li><button onClick={() => navigate('/about')} className="hover:text-brand-300 transition-colors">About Us</button></li>
+              <li><button onClick={() => navigate('/faq')} className="hover:text-brand-300 transition-colors">FAQ</button></li>
+              <li><button onClick={goPricing} className="hover:text-brand-300 transition-colors">Pricing</button></li>
+              <li><button onClick={() => navigate('/contact')} className="hover:text-brand-300 transition-colors">Contact</button></li>
+              <li><button onClick={() => navigate('/support')} className="hover:text-brand-300 transition-colors" data-testid="footer-support-link">Support</button></li>
+              <li><a href="mailto:ceo@apexcerebro.co.uk" className="flex items-center gap-2 hover:text-brand-300 transition-colors"><Mail size={15} /> ceo@apexcerebro.co.uk</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/40 gap-3">
+          <p className="max-w-3xl text-center md:text-left leading-relaxed">
+            &copy; {new Date().getFullYear()} Apex Cerebro Ltd. Registered in England and Wales, company no. 17145571. Registered office: 71–75 Shelton Street, London WC2H 9JQ. ICO registration ZC132664.
+          </p>
+          <div className="flex flex-wrap justify-center gap-6">
+            <button onClick={() => navigate('/privacy')} className="hover:text-white transition-colors">Privacy Policy</button>
+            <button onClick={() => navigate('/terms')} className="hover:text-white transition-colors">Terms</button>
+            <button onClick={() => navigate('/consultation-terms')} className="hover:text-white transition-colors">Consultation Terms</button>
+            <a href="#" data-cookie-settings className="hover:text-white transition-colors">Cookie settings</a>
+            <button onClick={() => navigate('/support')} className="hover:text-white transition-colors">Support</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

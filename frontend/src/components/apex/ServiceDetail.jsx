@@ -1,93 +1,71 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, ArrowLeft, Check } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
-import Navbar from './Navbar';
-import Footer from './Footer';
-import CTABand from './CTABand';
-import { services, getService } from './ServicesData';
+import { Link, useParams } from 'react-router-dom';
+import SitePage from './SitePage';
+import Film from './Film';
+import IconPath from './IconPath';
+import { SERVICES, getDesignService } from './designData';
 
 const ServiceDetail = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
-  const s = getService(id);
-  const Icon = s.icon;
-  const others = services.filter((x) => x.id !== s.id).slice(0, 3);
+  const s = getDesignService(id) || SERVICES[0];
 
-  useEffect(() => { window.scrollTo(0, 0); }, [id]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const nodes = document.querySelectorAll('#service .lit');
+    nodes.forEach((p) => {
+      p.innerHTML = p.textContent.split(' ').map((w) => `<s>${w}</s>`).join(' ');
+    });
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onScroll = () => {
+      nodes.forEach((p) => {
+        const r = p.getBoundingClientRect();
+        const w = p.children;
+        const k = calm ? 1 : (window.innerHeight * 0.86 - r.top) / (r.height + window.innerHeight * 0.34);
+        for (let i = 0; i < w.length; i += 1) w[i].classList.toggle('y', i / w.length < k);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [id]);
 
   return (
-    <div className="bg-white">
-      <Navbar />
-
-      {/* Banner */}
-      <section className="relative bg-ink overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-24">
-        <div className="absolute -top-40 right-1/4 w-[700px] h-[700px] rounded-full bg-brand-600/20 blur-[140px] pointer-events-none"></div>
-        <div className="container mx-auto px-6 relative z-10">
-          <button onClick={() => navigate('/services')} className="inline-flex items-center gap-2 text-white/60 hover:text-brand-300 transition-colors text-sm font-medium mb-8">
-            <ArrowLeft size={16} /> All services
-          </button>
-          <div className="flex items-start gap-5 max-w-3xl">
-            <div className={`w-16 h-16 rounded-2xl ${s.tile} flex items-center justify-center flex-shrink-0 shadow-lg`}>
-              <Icon size={30} strokeWidth={1.8} />
-            </div>
-            <div>
-              <h1 className="font-display font-bold text-white text-4xl lg:text-6xl leading-tight">{s.title}</h1>
-              <p className="text-white/70 text-lg mt-5 leading-relaxed">{s.description}</p>
-            </div>
+    <SitePage page={`service-${s.slug}`} lightNav closer closerHeading={s.ask} className="w2b">
+      <article data-page="service" className="w2b" id="service">
+        <section className="shero">
+          <p className="n">{s.name}</p>
+          <h1>{s.line}</h1>
+          <p className="lead">{s.desc}</p>
+          <div className="cta">
+            <Link className="btn" to="/contact">Book your consultation</Link>
+            <Link className="link" to="/pricing">See pricing</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Content */}
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-          <div className="rounded-[28px] overflow-hidden shadow-[0_30px_70px_rgba(2,16,72,0.15)] aspect-[4/3]">
-            <img src={s.image} alt={s.title} className="w-full h-full object-cover" />
+          <div className={`panel${s.light ? ' light' : ''}`}>
+            <Film name={s.film} alt={`${s.name} film`} service light={s.light} />
           </div>
-          <div>
-            <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mb-6 leading-tight">How it works</h2>
-            <p className="text-ink/70 text-lg leading-relaxed mb-8">{s.intro}</p>
-            <ul className="space-y-4">
-              {s.points.map((p, i) => (
-                <li key={i} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 w-7 h-7 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center flex-shrink-0">
-                    <Check size={15} strokeWidth={3} />
-                  </span>
-                  <span className="text-ink/80 leading-relaxed">{p}</span>
-                </li>
+        </section>
+        <section className="wrap"><p className="lit" style={{ marginTop: 0 }}>{s.intro}</p></section>
+        <section className="wrap flush">
+          <div className="pts">
+            {s.pts.map((p) => (
+              <div className="tile" key={p[0]}><IconPath d={p[1]} /><h3>{p[0]}</h3></div>
+            ))}
+            <div className="tile blue out"><h3>{s.out}</h3></div>
+          </div>
+          <p className="note">The film is an example. The names and figures in it are made up.</p>
+        </section>
+        <section className="mist">
+          <div className="wrap">
+            <h2>Explore the rest.</h2>
+            <div className="next">
+              {SERVICES.filter((x) => x.slug !== s.slug).map((x) => (
+                <Link key={x.slug} to={`/services/${x.slug}`}>{x.name}</Link>
               ))}
-            </ul>
-            <div className="mt-8 rounded-2xl bg-brand-50 border-l-4 border-brand-600 p-5">
-              <p className="text-ink font-semibold">{s.outcome}</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Other services */}
-      <section className="pb-8">
-        <div className="container mx-auto px-6">
-          <h3 className="font-display font-bold text-ink text-2xl mb-8">Explore other services</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {others.map((o) => {
-              const OIcon = o.icon;
-              return (
-                <button key={o.id} onClick={() => navigate(`/services/${o.id}`)} className="group text-left bg-white rounded-[22px] border border-black/8 p-7 hover:border-brand-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,255,0.10)] transition-all duration-300">
-                  <div className={`w-12 h-12 rounded-xl ${o.tile} flex items-center justify-center mb-5`}>
-                    <OIcon size={22} strokeWidth={1.8} />
-                  </div>
-                  <h4 className="font-display font-bold text-ink text-lg mb-2 group-hover:text-brand-600 transition-colors">{o.title}</h4>
-                  <span className="inline-flex items-center gap-1.5 text-brand-600 font-bold text-sm">Learn more <ArrowRight size={14} /></span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <CTABand heading={s.ctaHeading} />
-      <Footer />
-    </div>
+        </section>
+      </article>
+    </SitePage>
   );
 };
 

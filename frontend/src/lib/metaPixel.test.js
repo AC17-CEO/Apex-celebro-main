@@ -1,9 +1,12 @@
+import fs from 'fs';
+import path from 'path';
 import {
   attachCalendlyBookingClickTracking,
   getCalendlyBookingMeta,
   isCalendlyBookingUrl,
   resetCalendlyBookingClickTrackingForTests,
   trackMetaBookingClick,
+  trackMetaContact,
   trackMetaEvent,
   trackMetaLead,
   trackMetaPageView,
@@ -42,6 +45,19 @@ describe('metaPixel helpers', () => {
     });
     expect(trackMetaLead({ content_name: 'Consultation intake' })).toBe(false);
   });
+
+  test('Lead fires only after a completed paid Calendly booking, never from intake or booking clicks', () => {
+    const intake = fs.readFileSync(path.join(__dirname, '../components/apex/IntakeForm.jsx'), 'utf8');
+    const funnel = fs.readFileSync(path.join(__dirname, '../components/apex/BookingFunnel.jsx'), 'utf8');
+    const pixel = fs.readFileSync(path.join(__dirname, 'metaPixel.js'), 'utf8');
+
+    expect(intake).not.toContain('trackMetaLead');
+    expect(intake).toContain('trackMetaContact');
+    expect(funnel).toContain("e.data?.event === 'calendly.event_scheduled'");
+    expect(funnel).toContain('trackMetaLead');
+    expect(pixel).toContain("trackMetaEvent('Schedule'");
+    expect(pixel).not.toMatch(/trackMetaBookingClick[\s\S]*trackMetaEvent\('Lead'/);
+  });
 });
 
 describe('Calendly booking click tracking', () => {
@@ -77,18 +93,16 @@ describe('Calendly booking click tracking', () => {
     });
   });
 
-  test('fires Schedule and Lead once for a booking click', () => {
+  test('fires Schedule only for a booking click', () => {
     window.fbq = jest.fn();
     expect(trackMetaBookingClick({ content_name: '45-Minute Consultation', value: 120, currency: 'GBP' })).toBe(true);
-    expect(window.fbq).toHaveBeenNthCalledWith(1, 'track', 'Schedule', {
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
       content_name: '45-Minute Consultation',
       value: 120,
       currency: 'GBP',
     });
-    expect(window.fbq).toHaveBeenNthCalledWith(2, 'track', 'Lead', {
-      content_name: '45-Minute Consultation',
-      content_category: 'booking_click',
-    });
+    expect(window.fbq).not.toHaveBeenCalledWith('track', 'Lead', expect.anything());
   });
 
   test('attaches to Calendly links and marked booking CTAs', () => {
@@ -106,28 +120,21 @@ describe('Calendly booking click tracking', () => {
     document.getElementById('cta').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     document.getElementById('other').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
 
-    expect(window.fbq).toHaveBeenCalledTimes(6);
+    expect(window.fbq).toHaveBeenCalledTimes(3);
     expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
       content_name: '45-Minute Consultation',
       value: 120,
       currency: 'GBP',
-    });
-    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', {
-      content_name: '45-Minute Consultation',
-      content_category: 'booking_click',
     });
     expect(window.fbq).toHaveBeenCalledWith('track', 'Schedule', {
       content_name: '90-Minute Strategy Session',
       value: 250,
       currency: 'GBP',
     });
-    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', {
-      content_name: '90-Minute Strategy Session',
-      content_category: 'booking_click',
-    });
+    expect(window.fbq.mock.calls.every((call) => call[1] !== 'Lead')).toBe(true);
   });
 
-  test('does not double-fire Schedule or Lead for one click', () => {
+  test('does not double-fire Schedule for one click', () => {
     window.fbq = jest.fn();
     document.body.innerHTML = '<a id="consult" href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" target="_blank">Book</a>';
     detach = attachCalendlyBookingClickTracking();
@@ -137,7 +144,7 @@ describe('Calendly booking click tracking', () => {
     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
 
-    expect(window.fbq).toHaveBeenCalledTimes(2);
+    expect(window.fbq).toHaveBeenCalledTimes(1);
   });
 
   test('tracks middle-click without blocking the new tab', () => {
@@ -148,7 +155,7 @@ describe('Calendly booking click tracking', () => {
     const event = new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 });
     document.getElementById('consult').dispatchEvent(event);
 
-    expect(window.fbq).toHaveBeenCalledTimes(2);
+    expect(window.fbq).toHaveBeenCalledTimes(1);
     expect(event.defaultPrevented).toBe(false);
   });
 
@@ -198,5 +205,11 @@ describe('Calendly booking click tracking', () => {
     const metaEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, metaKey: true });
     document.getElementById('consult').dispatchEvent(metaEvent);
     expect(metaEvent.defaultPrevented).toBe(false);
+  });
+
+  test('tracks Contact for the enquiry form helper', () => {
+    window.fbq = jest.fn();
+    expect(trackMetaContact({ content_name: 'Consultation intake' })).toBe(true);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Contact', { content_name: 'Consultation intake' });
   });
 });

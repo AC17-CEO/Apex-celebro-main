@@ -48,6 +48,10 @@ export function trackMetaLead(params = {}) {
   return trackMetaEvent('Lead', params);
 }
 
+export function trackMetaContact(params = {}) {
+  return trackMetaEvent('Contact', params);
+}
+
 function parsePriceValue(raw) {
   const value = Number(String(raw || '').replace(/[^0-9.]/g, ''));
   return Number.isFinite(value) && value > 0 ? value : undefined;
@@ -95,14 +99,8 @@ export function trackMetaBookingClick(meta = {}) {
     content_name,
     ...(meta.value ? { value: meta.value, currency: meta.currency || 'GBP' } : {}),
   };
-  const leadParams = {
-    content_name,
-    content_category: 'booking_click',
-  };
 
-  const scheduleOk = trackMetaEvent('Schedule', scheduleParams);
-  const leadOk = trackMetaEvent('Lead', leadParams);
-  return scheduleOk && leadOk;
+  return trackMetaEvent('Schedule', scheduleParams);
 }
 
 function isTrackablePointerClick(event) {
