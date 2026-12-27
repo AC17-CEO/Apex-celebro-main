@@ -1,13 +1,10 @@
 import React, { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CTABand from './CTABand';
-import { services } from './ServicesData';
-import ServiceCard from './ServiceCard';
+import ServicesShowcase from './ServicesShowcase';
 
 const ServicesPage = () => {
-  const navigate = useNavigate();
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
@@ -29,15 +26,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s) => (
-              <ServiceCard key={s.id} s={s} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesShowcase />
 
       <CTABand />
       <Footer />

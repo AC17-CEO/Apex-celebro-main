@@ -22,6 +22,12 @@
   to = "/.netlify/functions/support-api/:splat"
   status = 200
 
+# Serve the service films as real MP4 files (ahead of the SPA fallback).
+[[redirects]]
+  from = "/services-films/*"
+  to = "/services-films/:splat"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
