@@ -21,7 +21,7 @@ const Hero = () => {
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mt-10">
-              <a href="https://calendly.com/ceo-apexcerebro/focused-deep-dive" className="group flex items-center gap-3 bg-white text-ink rounded-full pl-6 pr-2 py-2 font-bold text-[15px] shadow-[0_10px_34px_rgba(0,0,0,0.25)] hover:shadow-xl transition-all duration-300 no-underline" data-testid="hero-book-btn">
+              <a href="/contact?session=45" data-calendly-booking="" data-calendly-url="https://calendly.com/ceo-apexcerebro/focused-deep-dive" data-booking-name="Focused Deep-Dive" data-booking-value="120" className="group flex items-center gap-3 bg-white text-ink rounded-full pl-6 pr-2 py-2 font-bold text-[15px] shadow-[0_10px_34px_rgba(0,0,0,0.25)] hover:shadow-xl transition-all duration-300 no-underline" data-testid="hero-book-btn">
                 Book a 45-minute Deep-Dive: £120
                 <span className="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5"><ArrowRight size={18} /></span>
               </a>

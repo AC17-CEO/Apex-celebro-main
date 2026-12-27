@@ -219,7 +219,11 @@ const ExamplePlanPage = () => {
               <p className="text-white/65 text-lg mt-6 max-w-xl mx-auto leading-relaxed">Book a consultation and we'll email you your own written plan within 3 working days.</p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="https://calendly.com/ceo-apexcerebro/full-review"
+                  href="/contact?session=90"
+                  data-calendly-booking=""
+                  data-calendly-url="https://calendly.com/ceo-apexcerebro/full-review"
+                  data-booking-name="Full Review Strategy Session"
+                  data-booking-value="250"
                   className="group inline-flex items-center gap-3 bg-brand-600 text-white rounded-full pl-8 pr-2 py-2 font-bold text-base glossy-border feature-card overflow-hidden hover:bg-brand-700 transition-all duration-300 no-underline"
                   data-testid="example-plan-book-90"
                 >
@@ -229,7 +233,11 @@ const ExamplePlanPage = () => {
                   </span>
                 </a>
                 <a
-                  href="https://calendly.com/ceo-apexcerebro/focused-deep-dive"
+                  href="/contact?session=45"
+                  data-calendly-booking=""
+                  data-calendly-url="https://calendly.com/ceo-apexcerebro/focused-deep-dive"
+                  data-booking-name="Focused Deep-Dive"
+                  data-booking-value="120"
                   className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-bold text-[15px] border border-white/35 text-white hover:bg-white/12 transition-all duration-300 no-underline"
                   data-testid="example-plan-book-45"
                 >

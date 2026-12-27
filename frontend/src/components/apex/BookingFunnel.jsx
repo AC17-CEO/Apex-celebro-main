@@ -176,7 +176,7 @@ const BookingFunnel = ({ open, onClose, session }) => {
   };
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email);
-  const detailsOk = details.name.trim().length > 1 && emailOk && details.acceptedPolicies;
+  const detailsOk = details.name.trim().length > 1 && emailOk && details.company.trim().length > 0 && details.acceptedPolicies;
 
   useEffect(() => {
     if (!booked || scheduleSent.current) return;
@@ -275,7 +275,7 @@ const BookingFunnel = ({ open, onClose, session }) => {
                           {[
                             { k: 'name', ph: 'Full name *', type: 'text', ac: 'name' },
                             { k: 'email', ph: 'Email *', type: 'email', ac: 'email' },
-                            { k: 'company', ph: 'Business name (optional)', type: 'text', ac: 'organization' },
+                            { k: 'company', ph: 'Business name *', type: 'text', ac: 'organization' },
                           ].map((f) => (
                             <input
                               key={f.k}
