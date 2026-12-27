@@ -105,8 +105,7 @@ const ServicesShowcase = () => {
       const C = Math.cos(yaw);
       const Z = Math.sin(yaw);
       const sc = W * 0.66;
-      const light = cur === 6;
-      const col = light ? ['#0014fd', '#3d4ff9', '#010a81'] : ['#fff', '#6ea6ff', '#3d4ff9'];
+      const col = ['#fff', '#6ea6ff', '#3d4ff9'];
       for (let c = 0; c < 3; c += 1) {
         g.fillStyle = col[c];
         g.globalAlpha = c ? 0.85 : 0.95;

@@ -180,7 +180,7 @@ footer{background:var(--mist);padding:36px 0 44px;font-size:14px;color:var(--sof
 @media(max-width:380px){.vs{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 /* films cover their stills completely; the light film sits on a matching ground */
-.film>img{transition:opacity .6s .5s}.film.on>img{opacity:0}
+.film>img{transition:opacity .35s}.film.on>img{opacity:0}
 .shero.light{background:#fafcf9}
 .shero.light .film{overflow:visible;mix-blend-mode:normal;isolation:isolate}
 .shero.light .film::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:var(--g6)}
@@ -369,3 +369,297 @@ main:has(.w2b:not([hidden])) .closer{background:linear-gradient(#6ea6ff,#0014fd 
 .legal-page li{padding-left:0}
 .legal-page li::before{display:none}
 .legal-page h1,.legal-page h2,.legal-page h3{letter-spacing:-.03em}
+
+/* v2: no inverted colour flashes; every film shows its full frame */
+:root{
+  --film-navy:#020F47;
+  --film-blue:#020980;
+  --film-light:#F9FBF8;
+  --film-light-2:#D9DEED;
+}
+
+/* Pricing: stay dark, lift, illuminate. Never invert to white. */
+[data-page=pricing] .card.glass,
+[data-page=pricing] .plans>div{
+  background:#010A81;
+  color:#fff;
+  border:1px solid #ffffff24;
+}
+[data-page=pricing] .card.glass.on,
+[data-page=pricing] .card.glass:hover,
+[data-page=pricing] .card.glass:has(:focus-visible),
+[data-page=pricing] .plans>div.on,
+[data-page=pricing] .plans>div:hover,
+[data-page=pricing] .plans>div:has(:focus-visible){
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0px),#6ea6ff40,#010A81 68%),#07158f;
+  border-color:#6EA6FF;
+  color:#fff;
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px -18px #00063f,0 0 0 1px #6EA6FF;
+}
+[data-page=pricing] .card.glass.on p,
+[data-page=pricing] .card.glass:hover p,
+[data-page=pricing] .plans>div.on p,
+[data-page=pricing] .plans>div:hover p,
+[data-page=pricing] .card.glass.on .price,
+[data-page=pricing] .card.glass:hover .price,
+[data-page=pricing] .plans>div.on .price,
+[data-page=pricing] .plans>div:hover .price{
+  color:#fff;
+}
+[data-page=pricing] .card.glass.on p,
+[data-page=pricing] .card.glass:hover p,
+[data-page=pricing] .plans>div.on p,
+[data-page=pricing] .plans>div:hover p{color:#d6e2ff}
+[data-page=pricing] .plans .ret,
+[data-page=pricing] .plans>div.on .ret,
+[data-page=pricing] .plans>div:hover .ret{
+  background:#0014FD;
+  color:#fff;
+}
+[data-page=pricing] .plans .ret p,
+[data-page=pricing] .plans>div.on .ret p,
+[data-page=pricing] .plans>div:hover .ret p{color:#fff}
+[data-page=pricing] .card.glass.on ul,
+[data-page=pricing] .card.glass:hover ul,
+[data-page=pricing] .card.glass:has(:focus-visible) ul,
+[data-page=pricing] .plans>div.on ul,
+[data-page=pricing] .plans>div:hover ul,
+[data-page=pricing] .plans>div:has(:focus-visible) ul{
+  color:#fff;
+  border-color:#ffffff24;
+}
+[data-page=pricing] .card.glass.on .link,
+[data-page=pricing] .card.glass:hover .link,
+[data-page=pricing] .card.glass:has(:focus-visible) .link,
+[data-page=pricing] .plans>div.on .link,
+[data-page=pricing] .plans>div:hover .link,
+[data-page=pricing] .plans>div:has(:focus-visible) .link{color:#9cc3ff}
+[data-page=pricing] .card.glass.on li::before,
+[data-page=pricing] .card.glass:hover li::before,
+[data-page=pricing] .plans>div.on li::before,
+[data-page=pricing] .plans>div:hover li::before{border-color:#6EA6FF}
+
+/* Services showcase stays navy. Only the film 6 panel uses the light film ground. */
+.ax .stage,
+.ax .stage[data-s="6"]{
+  --t:#fff;
+  --d:#c0ccf3;
+  --dim:#8f9fd4;
+  background:var(--film-navy);
+  color:#fff;
+  overflow:hidden;
+}
+.ax .stage[data-s="6"]::after{opacity:0}
+.ax .view,
+.film.svc,
+.shot .film,
+.panel .film{
+  background:var(--film-navy);
+}
+.film.svc.light,
+.shot.light .film,
+.panel.light,
+.panel.light .film,
+.ax .stage[data-s="6"] .view{
+  background:linear-gradient(var(--film-light),var(--film-light-2));
+}
+.shot.light{background:linear-gradient(var(--film-light),var(--film-light-2))}
+.ax .view{
+  width:100%;
+  aspect-ratio:1/1;
+  height:auto;
+  align-self:center;
+  overflow:hidden;
+}
+.ax .view>video,
+.ax .view>canvas,
+.film.svc>img,
+.film.svc>video,
+.shot .film>img,
+.shot .film>video,
+.panel .film>img,
+.panel .film>video{
+  object-fit:contain!important;
+  object-position:center;
+  transform:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
+.shot{
+  align-items:center;
+  background:var(--film-navy);
+}
+.shot.light,
+.panel.light{
+  background:linear-gradient(var(--film-light),var(--film-light-2));
+}
+.shot .film{
+  aspect-ratio:1/1!important;
+  width:100%;
+  height:auto!important;
+  align-self:center!important;
+  justify-self:stretch;
+}
+.panel{background:var(--film-navy)}
+.panel .film{
+  aspect-ratio:1/1!important;
+  width:min(100%,680px)!important;
+  height:auto!important;
+}
+
+/* Home hero: full laptop and text, no mask, film-matched ground */
+.hero.home{background:var(--film-blue)}
+.hero .herofilm{background:var(--film-blue);aspect-ratio:16/9}
+.hero .herofilm>img,
+.hero .herofilm>video{
+  object-fit:contain!important;
+  mix-blend-mode:normal;
+  -webkit-mask:none!important;
+  mask:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+@media(max-width:760px){
+  .hero .herofilm{aspect-ratio:1/1}
+}
+
+/* Run film: full 16:9, no crop, no zoom, no shift */
+.run .pin{justify-content:center}
+.crop,
+#runfilm{
+  flex:0 0 auto!important;
+  aspect-ratio:16/9!important;
+  width:min(100%,1240px,calc((100svh - 250px) * 16 / 9))!important;
+  max-height:calc(100svh - 250px);
+  height:auto!important;
+  overflow:hidden;
+  background:var(--film-blue);
+}
+.crop img,
+.crop video,
+#runfilm>img,
+#runfilm>video{
+  position:absolute;
+  inset:0;
+  left:0!important;
+  top:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none;
+  aspect-ratio:16/9;
+  object-fit:contain!important;
+  transform:none!important;
+  mix-blend-mode:normal;
+}
+.crop::after{display:none}
+.film.wide{
+  aspect-ratio:16/9;
+  background:var(--film-blue);
+}
+.film.wide>img,
+.film.wide>video{
+  object-fit:contain!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
+
+/* Softer section joins instead of hard inverted blocks */
+.hero.home{overflow:visible}
+.hero.home + .tasks{background:linear-gradient(var(--film-blue),#fff 140px)}
+.w2b{background:linear-gradient(#fff,#fff 18%,#eef3ff 48%,#d7e6ff)}
+.ep .km>.on{background:#e8f0ff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #6EA6FF}
+.ep .km>.on :is(b,h3,.by){color:var(--ink)}
+.ep .km>.on p:last-child{color:var(--soft)}
+@media(max-width:760px){
+  .shot .film{aspect-ratio:1/1!important;height:auto!important;align-self:center!important}
+  .crop,.crop img,.crop video{width:100%!important;left:0!important}
+}
+
+/* Keep every film fully inside its card. Rounded corners must not clip laptops or type. */
+.shot{
+  overflow:hidden;
+  align-items:center;
+}
+.shot .film,
+.shot .film.svc{
+  width:calc(100% - 36px)!important;
+  max-width:calc(100% - 36px);
+  margin:18px 18px 18px 0;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  border-radius:0;
+  overflow:hidden;
+  background:var(--film-navy);
+}
+.shot.light .film,
+.shot.light .film.svc{
+  background:linear-gradient(var(--film-light),var(--film-light-2));
+}
+.ax .stage{overflow:hidden}
+.ax .view,
+.ax .view.film{
+  width:calc(100% - 36px)!important;
+  max-width:calc(100% - 36px);
+  margin:18px;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  border-radius:0;
+  overflow:hidden!important;
+  background:var(--film-navy);
+}
+.ax .stage[data-s="6"]{background:var(--film-navy);color:#fff}
+.ax .stage[data-s="6"] .view{
+  background:linear-gradient(var(--film-light),var(--film-light-2));
+}
+.shot .film,
+.shot .film.svc,
+.ax .view,
+.ax .view.film,
+.panel .film{
+  border-radius:0;
+  overflow:hidden;
+}
+.hero .herofilm,
+.crop,
+#runfilm,
+.film.wide{
+  overflow:hidden;
+}
+.film>img,
+.film>video,
+.ax .view>video,
+.ax .view>canvas,
+.crop img,
+.crop video{
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+@media(max-width:760px){
+  .shot .film,
+  .shot .film.svc{
+    width:calc(100% - 24px)!important;
+    max-width:calc(100% - 24px);
+    margin:4px 12px 16px;
+  }
+  .ax .view,
+  .ax .view.film{
+    width:calc(100% - 20px)!important;
+    max-width:calc(100% - 20px);
+    margin:10px;
+  }
+  .crop,
+  #runfilm{
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .shot.light,
+  .panel.light{
+    background:linear-gradient(var(--film-light),var(--film-light-2))!important;
+  }
+}
