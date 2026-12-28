@@ -25,6 +25,7 @@ const Footer = () => (
           <h4>Get started</h4>
           <Link to="/contact">Book your consultation</Link>
           <Link to="/pricing">Pricing</Link>
+          <Link to="/calculator">Savings calculator</Link>
           <Link to="/example-plan">Example plan</Link>
         </div>
         <div>

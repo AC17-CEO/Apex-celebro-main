@@ -1,4 +1,5 @@
 /api/support/*  /.netlify/functions/support-api/:splat  200
+/api/calculator/*  /.netlify/functions/calculator-api/:splat  200
 /media/*  /media/:splat  200
 /img/*  /img/:splat  200
 /*    /index.html   200

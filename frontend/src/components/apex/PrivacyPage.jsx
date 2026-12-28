@@ -73,6 +73,10 @@ const PrivacyPage = () => (
       <p>We use this information only to provide support. Only you and our support team can see your tickets.</p>
     </Section>
 
+    <Section heading="Savings calculator">
+      <p>The numbers you type into our savings calculator stay on your device unless you ask us to email you your results. If you do, we use your email address and numbers to send them, because you asked us to, and we do not keep them afterwards. For 24 hours we keep a scrambled copy of your address, only to prevent misuse. If you choose to get emails from us as well, we rely on your consent. We keep your email address, your numbers and a record of your consent so we can email you about our automation services. You can unsubscribe at any time. We delete these details 12 months after our last contact if you do not reply.</p>
+    </Section>
+
     <Section heading="Visitor counting">
       <p>We count how many people visit our website using our own, privacy-friendly system. It doesn’t use cookies and doesn’t use any third-party analytics service. For each visit we record the page viewed, the date and time, and the country (from our hosting provider’s location data).</p>
       <p>To count unique visitors without identifying you, we create a scrambled code from your IP address, browser type and a secret that changes every day. We don’t store your IP address for visitor counting, and the code can’t be used to follow you from one day to the next. We automatically filter out bots and crawlers. If your browser sends a Do Not Track or Global Privacy Control signal, we don’t count your visit.</p>

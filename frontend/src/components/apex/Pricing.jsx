@@ -58,7 +58,7 @@ const Pricing = () => {
               <button type="button" className="btn" data-testid="pricing-booking-cta-250" onClick={() => openSession(90)}>Book my 90-minute session</button>
             </div>
           </div>
-          <p className="mid"><Link className="link" to="/example-plan" data-testid="pricing-example-plan">See an example plan</Link></p>
+          <p className="mid"><Link className="link" to="/example-plan" data-testid="pricing-example-plan">See an example plan</Link> <Link className="link" style={{ marginLeft: 22 }} to="/calculator" data-testid="pricing-calculator">Work out your savings</Link></p>
         </div>
       </section>
       <section className="navy flush">

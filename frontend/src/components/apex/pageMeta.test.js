@@ -11,6 +11,7 @@ const TITLES = {
   '/services/custom-integrations': 'Custom integrations: Apex Cerebro',
   '/pricing': 'Consultation and automation pricing: Apex Cerebro',
   '/example-plan': 'Example automation plan: Apex Cerebro',
+  '/calculator': 'Savings calculator: Apex Cerebro',
   '/about': 'About Apex Cerebro',
   '/faq': 'Frequently asked questions: Apex Cerebro',
   '/contact': 'Book your consultation: Apex Cerebro',

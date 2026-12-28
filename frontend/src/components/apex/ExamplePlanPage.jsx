@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import SitePage from './SitePage';
 
 const KEY_MOMENTS = [
@@ -171,7 +172,8 @@ const ExamplePlanInner = () => {
           </div>
         </div>
         <p className="fine">On Option B, the expected value is about £5,000 a month more than the retainer, so the build would pay for itself in about 3 months. The retainer covers a dedicated developer who monitors, fixes and updates the system. Software subscriptions such as Zapier are paid separately. A fixed price is agreed in writing before any work starts.</p>
-        <p className="fine"><b>How we estimated:</b> recovering half of the after-hours enquiries now lost (about 2 installs at £3,000 and 8 repairs at £180 a month); about 25 more services a month at £95 from reminders; 30 office hours a week saved at £18 an hour. Review requests aren’t counted. These are estimates, not a quote or a guarantee.</p>
+        <p className="fine"><b>How we estimated:</b> recovering half of the after-hours enquiries now lost (about 2 installs at £3,000 and 8 repairs at £180 a month); about 25 more services a month at £95 from reminders; 30 office hours a week saved at £18 an hour. Review requests aren’t counted. Sales are counted at full price, before the cost of materials and labour. These are estimates, not a quote or a guarantee.</p>
+        <p className="mid"><Link className="link" to="/calculator">Try it with your own numbers</Link></p>
       </section>
       <section className="mist" id="ep-todo">
         <div className="wrap">

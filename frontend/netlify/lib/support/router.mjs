@@ -8,6 +8,7 @@ import { createSupport, HttpError, publicUser, STATUSES, PRIORITIES, CATEGORIES 
 import { recordPageView, visitorStats } from './analytics.mjs';
 import { notifyNewTicket, notifyClientReply } from './notify.mjs';
 import { setupAccounts } from './setup-config.mjs';
+import { adminListLeads, adminLeadsCsv } from '../calculator/handler.mjs';
 
 const PREFIXES = ['/api/support', '/.netlify/functions/support-api'];
 const MAX_BODY = 6 * 1024 * 1024;
@@ -191,6 +192,20 @@ export function createHandler({ store, env = process.env, now = () => Date.now()
         const changes = {};
         for (const k of ['role', 'disabled', 'name', 'password']) if (b[k] !== undefined) changes[k] = b[k];
         return json(200, { user: publicUser(await support.adminUpdateUser(me, parts[2], changes, reqInfo)) });
+      }
+      if (route('GET', 'admin', 'calculator-leads')) {
+        return json(200, { leads: await adminListLeads(store, now()) });
+      }
+      if (route('GET', 'admin', 'calculator-leads.csv')) {
+        const csv = await adminLeadsCsv(store, now());
+        return new Response(csv, {
+          status: 200,
+          headers: {
+            'content-type': 'text/csv; charset=utf-8',
+            'content-disposition': 'attachment; filename="calculator-leads.csv"',
+            'cache-control': 'no-store',
+          },
+        });
       }
 
       return json(404, { error: 'Not found.' });
