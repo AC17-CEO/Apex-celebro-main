@@ -22,6 +22,12 @@
   to = "/.netlify/functions/support-api/:splat"
   status = 200
 
+# Savings calculator email API (netlify/functions/calculator-api.mjs).
+[[redirects]]
+  from = "/api/calculator/*"
+  to = "/.netlify/functions/calculator-api/:splat"
+  status = 200
+
 # Films and stills must be served as files, never as the SPA home page.
 [[redirects]]
   from = "/media/*"

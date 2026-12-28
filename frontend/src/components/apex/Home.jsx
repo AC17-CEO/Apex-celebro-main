@@ -6,6 +6,7 @@ import IconPath from './IconPath';
 import { useBooking } from './BookingContext';
 import { SERVICES, TASKS, RUN_STEPS, VS } from './designData';
 import { filmSrc, prefersReducedMotion, stillSrc, PHONE_QUERY } from './filmMedia';
+import CalculatorTeaser from './CalculatorTeaser';
 
 const TICK = 'M5 12.5 9.5 17 19 7.5';
 const T0 = [3, 10.4, 17.8, 25.2, 32.6];
@@ -212,6 +213,8 @@ const HomeInner = () => {
             ))}
           </div>
         </section>
+
+        <CalculatorTeaser />
 
         <section className="gallery mist">
           <div className="wrap ghead">

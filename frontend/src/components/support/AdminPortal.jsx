@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Routes, Route, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import {
-  LayoutDashboard, Ticket, Users, ScrollText, Eye, UserRound, Bot, Inbox, Plus, Loader2, RefreshCw, Search, ShieldCheck,
+  LayoutDashboard, Ticket, Users, ScrollText, Eye, UserRound, Bot, Inbox, Plus, Loader2, RefreshCw, Search, ShieldCheck, Calculator, Download,
 } from 'lucide-react';
 import { Input } from '../ui/input';
 import { api } from './api';
@@ -19,6 +19,7 @@ const TABS = [
   { id: 'tickets', label: 'All tickets', icon: Ticket },
   { id: 'team', label: 'Accounts', icon: Users },
   { id: 'activity', label: 'Activity log', icon: ScrollText },
+  { id: 'calculator', label: 'Calculator list', icon: Calculator },
 ];
 
 const ACTION_LABEL = {
@@ -302,6 +303,74 @@ const Activity = () => {
   );
 };
 
+const CalculatorLeads = () => {
+  const [leads, setLeads] = useState(null);
+  const [error, setError] = useState('');
+  const load = useCallback(() => api('/admin/calculator-leads').then((r) => setLeads(r.leads)).catch((e) => setError(e.message)), []);
+  useEffect(() => { load(); }, [load]);
+  const download = async () => {
+    setError('');
+    try {
+      const res = await fetch('/api/support/admin/calculator-leads.csv', {
+        credentials: 'same-origin',
+        headers: { 'x-apex-support': '1' },
+      });
+      if (!res.ok) throw new Error('Could not download the list.');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'calculator-leads.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) { setError(e.message); }
+  };
+  if (error && !leads) return <ErrorNote>{error}</ErrorNote>;
+  if (!leads) return <Spinner label="Loading calculator list…" />;
+  return (
+    <Panel
+      title="Savings calculator: people who asked for emails"
+      action={(
+        <div className="flex gap-2">
+          <button onClick={load} className={ghostBtn} aria-label="Refresh"><RefreshCw size={14} /></button>
+          <button onClick={download} className={primaryBtn} data-testid="calculator-leads-csv"><Download size={14} /> Download CSV</button>
+        </div>
+      )}
+    >
+      {error && <div className="mb-4"><ErrorNote>{error}</ErrorNote></div>}
+      <div className="overflow-x-auto -mx-6" data-testid="admin-calculator-leads">
+        <table className="w-full text-left text-sm min-w-[860px]">
+          <thead>
+            <tr className="text-[11px] uppercase tracking-wider text-ink/40 border-b border-black/8">
+              <th className="font-bold py-2.5 pl-6 pr-3">When</th>
+              <th className="font-bold py-2.5 px-3">Email</th>
+              <th className="font-bold py-2.5 px-3">Results</th>
+              <th className="font-bold py-2.5 px-3">Consent wording</th>
+              <th className="font-bold py-2.5 px-3 pr-6">Opted out</th>
+            </tr>
+          </thead>
+          <tbody>
+            {leads.map((lead) => (
+              <tr key={lead.id} className="border-b border-black/5 last:border-0 align-top">
+                <td className="py-3 pl-6 pr-3 whitespace-nowrap text-ink/55">{fmtDate(lead.timestamp)}</td>
+                <td className="py-3 px-3 font-semibold text-ink">{lead.email}</td>
+                <td className="py-3 px-3 text-ink/70">
+                  {lead.calculatedResults
+                    ? `£${Math.round(lead.calculatedResults.total).toLocaleString('en-GB')} a month · ${Math.round(lead.calculatedResults.h)} hours a week`
+                    : '—'}
+                </td>
+                <td className="py-3 px-3 text-ink/70 max-w-[280px]">{lead.questionText}<span className="block text-[12px] text-ink/45 mt-1">{lead.buttonText}</span></td>
+                <td className="py-3 px-3 pr-6">{lead.optedOut ? 'Yes' : 'No'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!leads.length && <p className="text-center text-ink/45 py-10">No one has asked for emails yet.</p>}
+      </div>
+    </Panel>
+  );
+};
+
 const Dashboard = ({ user }) => {
   const [params, setParams] = useSearchParams();
   const tab = TABS.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'overview';
@@ -318,6 +387,7 @@ const Dashboard = ({ user }) => {
       {tab === 'tickets' && <AllTickets />}
       {tab === 'team' && <Accounts me={user} />}
       {tab === 'activity' && <Activity />}
+      {tab === 'calculator' && <CalculatorLeads />}
     </div>
   );
 };

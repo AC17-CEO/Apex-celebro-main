@@ -12,6 +12,8 @@ import TermsPage from './components/apex/TermsPage';
 import ConsultationTermsPage from './components/apex/ConsultationTermsPage';
 import PricingPage from './components/apex/PricingPage';
 import ExamplePlanPage from './components/apex/ExamplePlanPage';
+import CalculatorPage from './components/apex/CalculatorPage';
+import { CalculatorProvider } from './components/apex/CalculatorContext';
 import VisitorTracker from './components/support/VisitorTracker';
 import MetaPixelTracker from './components/apex/MetaPixelTracker';
 import PageMeta from './components/apex/PageMeta';
@@ -31,9 +33,12 @@ function App() {
         <VisitorTracker />
         <MetaPixelTracker />
         <PageMeta />
+        <CalculatorProvider>
         <Suspense fallback={<div className="min-h-screen bg-ink" />}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/calculator" element={<CalculatorPage />} />
+          <Route path="/calculator/" element={<CalculatorPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/:id" element={<ServiceDetail />} />
           <Route path="/about" element={<AboutPage />} />
@@ -53,6 +58,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </Suspense>
+        </CalculatorProvider>
       </Router>
     </div>
   );

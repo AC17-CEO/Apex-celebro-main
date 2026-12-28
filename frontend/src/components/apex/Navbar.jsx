@@ -71,6 +71,7 @@ const Navbar = ({ light = false }) => {
             </button>
             <Link to="/about" aria-current={current('/about')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') fly(false); }}>About</Link>
             <Link to="/pricing" aria-current={current('/pricing')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') fly(false); }}>Pricing</Link>
+            <Link to="/calculator" aria-current={current('/calculator')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') fly(false); }}>Calculator</Link>
             <Link to="/example-plan" aria-current={current('/example-plan')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') fly(false); }}>Example plan</Link>
             <Link to="/faq" aria-current={current('/faq')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') fly(false); }}>FAQ</Link>
             <Link to="/contact" aria-current={current('/contact')} onPointerEnter={(e) => { if (e.pointerType === 'mouse') fly(false); }}>Contact</Link>
@@ -94,6 +95,7 @@ const Navbar = ({ light = false }) => {
             <div className="more">
               <p>Get started</p>
               <Link to="/contact">Book your consultation</Link>
+              <Link to="/calculator">Savings calculator</Link>
               <Link to="/pricing">Pricing</Link>
               <Link to="/example-plan">See an example plan</Link>
             </div>

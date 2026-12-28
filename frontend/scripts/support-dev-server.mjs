@@ -9,12 +9,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { createFileStore } from '../netlify/lib/support/store.mjs';
 import { createHandler } from '../netlify/lib/support/router.mjs';
+import { createCalculatorHandler } from '../netlify/lib/calculator/handler.mjs';
 
 const port = Number(process.env.SUPPORT_API_PORT || 8888);
 const env = { ...process.env };
 if (!env.SUPPORT_SESSION_SECRET) env.SUPPORT_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 const store = createFileStore(env.SUPPORT_STORE_DIR || path.resolve('.support-data'));
 const handle = createHandler({ store, env });
+const handleCalculator = createCalculatorHandler({ store, env });
 
 http.createServer(async (req, res) => {
   const chunks = [];
@@ -24,7 +26,10 @@ http.createServer(async (req, res) => {
     method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body,
   });
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim().replace(/^::ffff:/, '');
-  const response = await handle(request, { ip, geo: { country: { code: env.SUPPORT_DEV_COUNTRY || 'GB' } } });
+  const ctx = { ip, geo: { country: { code: env.SUPPORT_DEV_COUNTRY || 'GB' } } };
+  const response = String(req.url || '').startsWith('/api/calculator')
+    ? await handleCalculator(request, ctx)
+    : await handle(request, ctx);
   const headers = {};
   response.headers.forEach((v, k) => { headers[k] = v; });
   res.writeHead(response.status, headers);

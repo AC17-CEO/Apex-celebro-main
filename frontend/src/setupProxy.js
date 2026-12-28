@@ -7,4 +7,9 @@ module.exports = function setupProxy(app) {
     changeOrigin: false,
     pathRewrite: (p, req) => req.originalUrl,
   }));
+  app.use('/api/calculator', createProxyMiddleware({
+    target: `http://localhost:${process.env.SUPPORT_API_PORT || 8888}`,
+    changeOrigin: false,
+    pathRewrite: (p, req) => req.originalUrl,
+  }));
 };

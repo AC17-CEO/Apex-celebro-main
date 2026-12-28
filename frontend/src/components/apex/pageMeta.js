@@ -19,6 +19,10 @@ const PAGES = {
     title: 'Example automation plan: Apex Cerebro',
     description: 'An example written plan from a 90-minute Full Review Strategy Session, showing where the time goes and what to automate first.',
   },
+  '/calculator': {
+    title: 'Savings calculator: Apex Cerebro',
+    description: 'Put in your own numbers to see the money and time that automation could bring back to your business.',
+  },
   '/about': {
     title: 'About Apex Cerebro',
     description: 'Apex Cerebro is an AI automation consultancy for businesses of every size, from sole traders to large companies. We turn repetitive tasks into systems that run themselves.',
