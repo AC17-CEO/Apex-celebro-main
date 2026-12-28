@@ -96,24 +96,92 @@ export function supportStoreName(env = process.env, hostname = '') {
   return STORE_NAME;
 }
 
+const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+async function withRetry(fn, attempts = 3) {
+  let last;
+  for (let i = 0; i < attempts; i += 1) {
+    try {
+      return await fn();
+    } catch (err) {
+      last = err;
+      if (i < attempts - 1) await sleep(50 * (i + 1));
+    }
+  }
+  throw last;
+}
+
+async function readJSON(store, key) {
+  return withRetry(async () => {
+    try {
+      return (await store.get(key, { type: 'json' })) ?? null;
+    } catch (err) {
+      // A missing key is already null. Empty or non-JSON bodies used to throw and
+      // take /api/support/config down with HTTP 500.
+      try {
+        const text = await store.get(key, { type: 'text' });
+        if (text == null || text === '') return null;
+        return JSON.parse(text);
+      } catch (parseErr) {
+        if (parseErr instanceof SyntaxError) return null;
+        throw err;
+      }
+    }
+  });
+}
+
+function wrapNetlifyStore(store) {
+  return {
+    kind: 'netlify',
+    async getJSON(key) { return readJSON(store, key); },
+    async setJSON(key, value) { await withRetry(() => store.setJSON(key, value)); },
+    async getBinary(key) {
+      return withRetry(async () => {
+        const r = await store.getWithMetadata(key, { type: 'arrayBuffer' });
+        return r ? { data: Buffer.from(r.data), metadata: r.metadata || {} } : null;
+      });
+    },
+    async setBinary(key, data, metadata = {}) { await withRetry(() => store.set(key, data, { metadata })); },
+    async del(key) { await withRetry(() => store.delete(key)); },
+    async listKeys(prefix = '') {
+      return withRetry(async () => {
+        const { blobs } = await store.list({ prefix });
+        return blobs.map((b) => b.key).sort();
+      });
+    },
+  };
+}
+
 export async function createNetlifyStore(options = {}, env = process.env, hostname = '') {
   const { getStore } = await import('@netlify/blobs');
   const store = getStore({ name: supportStoreName(env, hostname), consistency: 'strong', ...options });
-  return {
-    kind: 'netlify',
-    async getJSON(key) { return (await store.get(key, { type: 'json' })) ?? null; },
-    async setJSON(key, value) { await store.setJSON(key, value); },
-    async getBinary(key) {
-      const r = await store.getWithMetadata(key, { type: 'arrayBuffer' });
-      return r ? { data: Buffer.from(r.data), metadata: r.metadata || {} } : null;
-    },
-    async setBinary(key, data, metadata = {}) { await store.set(key, data, { metadata }); },
-    async del(key) { await store.delete(key); },
-    async listKeys(prefix = '') {
-      const { blobs } = await store.list({ prefix });
-      return blobs.map((b) => b.key).sort();
-    },
-  };
+  return wrapNetlifyStore(store);
+}
+
+async function openNetlifyStore(env, hostname) {
+  // Functions already receive Blobs credentials from the runtime. Prefer those.
+  // Explicit site ID + token is only a fallback for CLI scripts, because a stale
+  // token in site env used to override the automatic credentials and make
+  // /api/support/config fail with HTTP 500 whenever a blob was read.
+  try {
+    const store = await createNetlifyStore({}, env, hostname);
+    await store.getJSON('meta/super-admin-exists');
+    return store;
+  } catch (automaticErr) {
+    if (env.NETLIFY_SITE_ID && env.NETLIFY_AUTH_TOKEN) {
+      try {
+        const store = await createNetlifyStore({
+          siteID: env.NETLIFY_SITE_ID,
+          token: env.NETLIFY_AUTH_TOKEN,
+        }, env, hostname);
+        await store.getJSON('meta/super-admin-exists');
+        return store;
+      } catch (_) {
+        throw automaticErr;
+      }
+    }
+    throw automaticErr;
+  }
 }
 
 const cache = new Map();
@@ -122,15 +190,18 @@ export async function getSupportStore(env = process.env, hostname = '') {
   const kind = env.SUPPORT_STORE || 'netlify';
   const key = kind === 'netlify' ? `netlify:${supportStoreName(env, hostname)}` : kind;
   if (cache.has(key)) return cache.get(key);
-  let store;
-  if (kind === 'memory') store = createMemoryStore();
-  else if (kind === 'file') store = createFileStore(env.SUPPORT_STORE_DIR || path.resolve('.support-data'));
-  else {
-    const opts = env.NETLIFY_SITE_ID && env.NETLIFY_AUTH_TOKEN && !env.NETLIFY_BLOBS_CONTEXT
-      ? { siteID: env.NETLIFY_SITE_ID, token: env.NETLIFY_AUTH_TOKEN }
-      : {};
-    store = await createNetlifyStore(opts, env, hostname);
+  const pending = (async () => {
+    if (kind === 'memory') return createMemoryStore();
+    if (kind === 'file') return createFileStore(env.SUPPORT_STORE_DIR || path.resolve('.support-data'));
+    return openNetlifyStore(env, hostname);
+  })();
+  cache.set(key, pending);
+  try {
+    const store = await pending;
+    cache.set(key, store);
+    return store;
+  } catch (err) {
+    cache.delete(key);
+    throw err;
   }
-  cache.set(key, store);
-  return store;
 }

@@ -79,7 +79,7 @@ const PrivacyPage = () => (
     </Section>
 
     <Section heading="Cookies" id="cookies">
-      <p>Our visitor counter does not use cookies. We only set advertising cookies if you click “Accept advertising cookies” in our cookie banner. We store your choice in your browser for up to 6 months, then ask again.</p>
+      <p>Our visitor counter does not use cookies. We only set advertising cookies if you click “Accept advertising cookies” or “Accept cookies” in our cookie banner. We store your choice in your browser for up to 6 months, then ask again.</p>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm border border-black/10 rounded-xl overflow-hidden">
           <thead>

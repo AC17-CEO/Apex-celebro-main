@@ -58,8 +58,17 @@ export function createHandler({ store, env = process.env, now = () => Date.now()
       checkCsrf(req, url);
 
       if (route('GET', 'config')) {
+        let setupRequired = false;
+        if (secret) {
+          try {
+            setupRequired = !(await support.superAdminExists());
+          } catch (err) {
+            console.error('support config store read failed, retrying:', err?.message || err);
+            setupRequired = !(await support.superAdminExists());
+          }
+        }
         return json(200, {
-          configured: !!secret, setupRequired: !!secret && !(await support.superAdminExists()),
+          configured: !!secret, setupRequired,
           statuses: STATUSES, priorities: PRIORITIES, categories: CATEGORIES,
           setupAccounts: setupAccounts(env),
         });

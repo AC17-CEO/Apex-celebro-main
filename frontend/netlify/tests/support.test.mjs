@@ -53,6 +53,14 @@ test('client signup requires accepting the terms and privacy policy', async () =
   assert.equal(ok.status, 201);
 });
 
+test('config stays available before setup and reports that setup is still required', async () => {
+  const h = harness();
+  const cfg = await h.call('GET', '/config');
+  assert.equal(cfg.status, 200);
+  assert.equal(cfg.body.configured, true);
+  assert.equal(cfg.body.setupRequired, true);
+});
+
 test('setup token is required and setup only works once', async () => {
   const h = harness();
   const body = (email) => ({ token: 'setup-token-123456789', admin: { email, name: 'X', password: PASS }, agents: [] });

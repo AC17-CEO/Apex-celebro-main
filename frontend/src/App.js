@@ -14,6 +14,8 @@ import PricingPage from './components/apex/PricingPage';
 import ExamplePlanPage from './components/apex/ExamplePlanPage';
 import VisitorTracker from './components/support/VisitorTracker';
 import MetaPixelTracker from './components/apex/MetaPixelTracker';
+import PageMeta from './components/apex/PageMeta';
+import NotFoundPage from './components/apex/NotFoundPage';
 
 // The support portal is loaded on demand so it doesn't slow down the marketing pages.
 const SupportHome = lazy(() => import('./components/support/SupportHome'));
@@ -28,6 +30,7 @@ function App() {
       <Router>
         <VisitorTracker />
         <MetaPixelTracker />
+        <PageMeta />
         <Suspense fallback={<div className="min-h-screen bg-ink" />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -47,6 +50,7 @@ function App() {
           <Route path="/support/agent/*" element={<AgentPortal />} />
           <Route path="/support/admin/*" element={<AdminPortal />} />
           <Route path="/support/setup" element={<SetupPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </Suspense>
       </Router>

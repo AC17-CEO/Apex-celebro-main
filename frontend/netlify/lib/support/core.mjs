@@ -161,7 +161,9 @@ export function createSupport({ store, now = () => Date.now() }) {
     if (await store.getJSON('meta/super-admin-exists')) return true;
     // Accounts created before the lock existed, or by an admin, still count.
     const found = (await listUsers()).some((u) => u.role === 'super_admin');
-    if (found) await store.setJSON('meta/super-admin-exists', { at: iso(now()), backfilled: true });
+    if (found) {
+      try { await store.setJSON('meta/super-admin-exists', { at: iso(now()), backfilled: true }); } catch (_) { /* config can still answer from the user list */ }
+    }
     return found;
   }
 

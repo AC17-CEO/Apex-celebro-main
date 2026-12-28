@@ -9,7 +9,7 @@ const Section = ({ heading, children }) => (
 );
 
 const TermsPage = () => (
-  <LegalShell title="Terms of Service" updated={new Date().toLocaleDateString()}>
+  <LegalShell title="Terms of Service" updated="28 December 2026">
     <p>These terms govern your use of the APEX CEREBRO website. By using this site or submitting the consultation form, you agree to them.</p>
     <Section heading="Consultations & scope">
       <p>Submitting the intake form is a request for review, not a binding engagement. Any project scope, deliverables, and pricing are confirmed in a separate written agreement before work begins.</p>

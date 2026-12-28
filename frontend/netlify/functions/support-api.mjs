@@ -9,6 +9,7 @@ import { getSupportStore } from '../lib/support/store.mjs';
 import { createHandler } from '../lib/support/router.mjs';
 
 const handlers = new Map();
+const pending = new Map();
 
 // The hostname can come from the URL or, behind Netlify's proxy, the forwarded-host header.
 function requestHostname(req) {
@@ -17,8 +18,28 @@ function requestHostname(req) {
   try { return new URL(req.url).hostname; } catch { return ''; }
 }
 
+async function handlerFor(host) {
+  if (handlers.has(host)) return handlers.get(host);
+  if (!pending.has(host)) {
+    pending.set(host, (async () => {
+      const store = await getSupportStore(process.env, host);
+      const handler = createHandler({ store, env: process.env });
+      handlers.set(host, handler);
+      return handler;
+    })().finally(() => pending.delete(host)));
+  }
+  return pending.get(host);
+}
+
 export default async (req, context) => {
-  const host = requestHostname(req);
-  if (!handlers.has(host)) handlers.set(host, createHandler({ store: await getSupportStore(process.env, host), env: process.env }));
-  return handlers.get(host)(req, context);
+  try {
+    const handle = await handlerFor(requestHostname(req));
+    return handle(req, context);
+  } catch (err) {
+    console.error('support api startup error:', err?.message || err);
+    return new Response(JSON.stringify({ error: 'Something went wrong. Please try again.' }), {
+      status: 500,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
 };

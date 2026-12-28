@@ -33,7 +33,7 @@ const ContactInner = () => {
           <div className="wrap">
             <div className="center">
               <h2>Pick a paid session</h2>
-              <p className="lead">Choose the session that fits. Pick a time and pay in one step.</p>
+              <p className="lead">Choose the session that fits. Answer six quick questions, then pick a time and pay.</p>
             </div>
             <div className="two" id="sessions">
               <div className="card white" data-testid="booking-option-120">
