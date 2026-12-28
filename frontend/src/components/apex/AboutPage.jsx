@@ -60,7 +60,7 @@ const AboutPage = () => {
             <div className="three plain">
               <div><h3>Map</h3><p>We look at the tasks taking up most of your time and agree exactly what the finished result should do.</p></div>
               <div><h3>Build</h3><p>We set up the automation, connect it to the tools you already use and test it thoroughly.</p></div>
-              <div><h3>Hand over</h3><p>We switch it on, show you how it works and give you simple instructions to keep. Then it runs in the background.</p></div>
+              <div><h3>Hand over</h3><p>We switch it on, show you how it works and look after it through your monthly retainer.</p></div>
             </div>
           </div>
         </section>

@@ -21,7 +21,7 @@ export const services = [
     points: [
       'Automations built in Make, Zapier or n8n',
       'Alerts if something goes wrong, so nothing fails silently',
-      'Clear instructions so you can manage it yourself',
+      'A dedicated developer who monitors, fixes and updates it',
     ],
     outcome: 'Less time copying and pasting, more time for the work that matters.',
     ctaHeading: 'Ready to automate your repetitive tasks?',

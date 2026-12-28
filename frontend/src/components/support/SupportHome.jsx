@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LifeBuoy, MessagesSquare, Clock, ShieldCheck, ArrowRight, Headset, KeyRound, Mail } from 'lucide-react';
+import { LifeBuoy, MessagesSquare, Clock, ShieldCheck, ArrowRight, Headset, Mail } from 'lucide-react';
 import { PortalShell, cardCls } from './ui';
 
 const steps = [
@@ -19,7 +19,7 @@ const SupportHome = () => {
             <div className="lg:col-span-3">
               <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">For clients</span>
               <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Raise and track a support ticket</h2>
-              <p className="text-ink/60 mt-3 leading-relaxed">Sign in or create a free client account to open tickets, see their status and chat with the person handling your request.</p>
+              <p className="text-ink/60 mt-3 leading-relaxed">Sign in or create a client account to open tickets, see their status and chat with the person handling your request.</p>
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <button onClick={() => navigate('/support/client')} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-[15px] px-7 py-3.5 transition-all duration-300 group" data-testid="support-client-cta">
                   Go to client support <ArrowRight size={17} className="transition-transform group-hover:translate-x-1 duration-300" />
@@ -51,14 +51,6 @@ const SupportHome = () => {
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-sm text-ink/50 pt-2">
-          <span className="flex items-center gap-2"><KeyRound size={15} /> Staff sign-in:</span>
-          <div className="flex gap-2">
-            <button onClick={() => navigate('/support/agent')} className="rounded-full border border-black/10 px-4 py-2 font-semibold text-ink/70 hover:border-ink hover:text-ink transition-colors" data-testid="support-agent-link">Support team</button>
-            <button onClick={() => navigate('/support/admin')} className="rounded-full border border-black/10 px-4 py-2 font-semibold text-ink/70 hover:border-ink hover:text-ink transition-colors" data-testid="support-admin-link">Super admin</button>
           </div>
         </div>
       </div>

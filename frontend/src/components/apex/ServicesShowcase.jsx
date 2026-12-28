@@ -78,7 +78,8 @@ const ServicesShowcase = () => {
       const w = Math.sin(k * Math.PI) * 0.34;
       return [a[0] + (b[0] - a[0]) * k + w * o.q, a[1] + (b[1] - a[1]) * k + w * (o.r - 0.5) * 0.9, k];
     };
-    const wake = () => { if (!raf && seen && !disposed) raf = requestAnimationFrame(draw); };
+    const ready = () => Array.isArray(from) && Array.isArray(to) && from.length === N && to.length === N;
+    const wake = () => { if (!raf && seen && !disposed && ready()) raf = requestAnimationFrame(draw); };
     const morph = (i) => {
       if (!shapes.length) return;
       const p = Math.min(1, (clock - t0) / 0.95);
@@ -90,7 +91,7 @@ const ServicesShowcase = () => {
     };
     function draw(now) {
       raf = 0;
-      if (disposed) return;
+      if (disposed || !ready()) return;
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
       if (!paused || clock - t0 < 1.1 || (cur && !film)) clock += dt;

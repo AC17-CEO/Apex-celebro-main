@@ -54,7 +54,7 @@ const Navbar = ({ light = false }) => {
           <Link className="logo" to="/" aria-label="Apex Cerebro home" data-testid="brand-logo">
             <img className="m1" src="/img/mark-white.png" alt="" width="34" height="21" />
             <img className="m2" src="/img/mark-navy.png" alt="" width="34" height="21" />
-            <b>APEX</b> CEREBRO
+            <span className="words"><b>APEX</b> CEREBRO</span>
           </Link>
           <nav aria-label="Main">
             <button

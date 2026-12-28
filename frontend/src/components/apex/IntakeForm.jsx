@@ -40,7 +40,6 @@ const IntakeForm = () => {
     if (!form.companyName.trim()) e.companyName = 'Please tell us your business name (or your own name)';
     if (bottlenecks.length === 0 && !form.otherBottleneck.trim()) e.bottlenecks = 'Select at least one option';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = 'Enter a valid email address';
-    if (!form.phone.trim()) e.phone = 'A contact phone number is required';
     if (!acceptedPolicies) e.acceptedPolicies = 'Please read and accept the Terms of Service and Privacy Policy.';
     return e;
   };
@@ -166,9 +165,8 @@ const IntakeForm = () => {
           {errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
         </div>
         <div className="space-y-2">
-          <Label className="text-ink font-semibold">Best contact phone <span className="text-brand-600">*</span></Label>
+          <Label className="text-ink font-semibold">Best contact phone</Label>
           <Input name="phone" type="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+44 7700 900123" className={inputCls} />
-          {errors.phone && <p className="text-sm text-red-600">{errors.phone}</p>}
         </div>
       </div>
 

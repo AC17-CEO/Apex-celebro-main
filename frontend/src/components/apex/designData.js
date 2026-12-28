@@ -8,7 +8,7 @@ export const SERVICES = [
     pts: [
       ['Automations built in Make, Zapier or n8n', 'M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 11v4a2 2 0 0 0 2 2h4M15 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z'],
       ['Alerts if something goes wrong, so nothing fails silently', 'M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20h4'],
-      ['Clear instructions so you can manage it yourself', 'M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zM8 8h7M8 12h5'],
+      ['A dedicated developer who monitors, fixes and updates it', 'M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zM8 8h7M8 12h5'],
     ],
     out: 'Less time copying and pasting, more time for the work that matters.',
     ask: 'Ready to automate your repetitive tasks?',

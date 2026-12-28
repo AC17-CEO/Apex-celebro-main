@@ -23,7 +23,7 @@ const stats = [
 const steps = [
   { n: '01', t: 'Map', d: 'We look at the tasks taking up most of your time and agree exactly what the finished result should do.' },
   { n: '02', t: 'Build', d: 'We set up the automation, connect it to the tools you already use and test it thoroughly.' },
-  { n: '03', t: 'Hand over', d: 'We switch it on, show you how it works and give you simple instructions to keep. Then it runs in the background.' },
+  { n: '03', t: 'Hand over', d: 'We switch it on, show you how it works and look after it through your monthly retainer.' },
 ];
 
 const AboutPage = () => {

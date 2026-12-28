@@ -206,9 +206,10 @@ const BookingFunnel = ({ open, onClose, session }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-            className={`relative w-full bg-white sm:rounded-[28px] shadow-[0_40px_100px_rgba(2,16,72,0.45)] flex flex-col overflow-hidden h-full sm:h-auto sm:max-h-[92vh] ${showCalendar ? 'sm:max-w-4xl' : 'sm:max-w-xl'}`}
+            className={`relative w-full bg-white sm:rounded-[28px] shadow-[0_40px_100px_rgba(2,16,72,0.45)] flex flex-col overflow-hidden h-full max-h-[100dvh] sm:h-auto sm:max-h-[92vh] ${showCalendar ? 'sm:max-w-4xl' : 'sm:max-w-xl'}`}
             data-testid="booking-funnel"
           >
+            <div id="ac-cookie-slot" className="ac-cookie-slot" />
             {/* Header */}
             <div className="bg-ink text-white px-6 pt-5 pb-4">
               <div className="flex items-center justify-between gap-4">

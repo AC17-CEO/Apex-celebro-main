@@ -76,7 +76,7 @@ const ContactPage = () => {
           <div className="max-w-2xl mx-auto text-center mb-10">
             <span className="text-brand-600 font-bold tracking-[0.18em] text-xs uppercase">Book a consultation</span>
             <h2 className="font-display font-bold text-ink text-3xl lg:text-4xl mt-3 leading-tight">Pick a paid session</h2>
-            <p className="text-ink/60 mt-3 leading-relaxed">Choose the session that fits. Pick a time and pay in one step.</p>
+            <p className="text-ink/60 mt-3 leading-relaxed">Choose the session that fits. Answer six quick questions, then pick a time and pay.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {bookingOptions.map((b) => {

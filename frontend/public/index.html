@@ -47,13 +47,54 @@
         </form>
         <div id="root"></div>
         <!-- Apex Cerebro cookie banner + consent-gated Meta Pixel -->
-        <div id="ac-cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden
-             style="position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;color:#111;border:1px solid #ddd;border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.15);font:15px/1.5 system-ui,sans-serif;z-index:99999">
-          <strong style="display:block;font-size:17px;margin-bottom:6px">Cookies on Apex Cerebro</strong>
-          <p style="margin:0 0 14px">We count visits without cookies. With your permission, we’d also like to use Meta advertising cookies to measure our ads and show them to people who have visited our site. These stay off unless you accept. <a href="/privacy#cookies" style="color:#0000ee;text-decoration:underline">Privacy and cookies policy</a></p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" id="ac-accept" style="flex:1;min-width:180px;padding:10px 16px;border-radius:8px;border:1px solid #111;background:#111;color:#fff;cursor:pointer">Accept advertising cookies</button>
-            <button type="button" id="ac-reject" style="flex:1;min-width:180px;padding:10px 16px;border-radius:8px;border:1px solid #111;background:#111;color:#fff;cursor:pointer">Reject</button>
+        <style>
+          #ac-cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#fff;color:#111;border:1px solid #ddd;border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.15);font:15px/1.5 Manrope,system-ui,sans-serif;z-index:99999}
+          #ac-cookie-banner strong{display:block;font-size:17px;margin-bottom:6px}
+          #ac-cookie-banner .ac-cookie-copy{margin:0 0 14px}
+          #ac-cookie-banner .ac-cookie-short{display:none}
+          #ac-cookie-banner .ac-cookie-actions{display:flex;gap:10px;flex-wrap:nowrap}
+          #ac-cookie-banner button{flex:1 1 0;min-width:0;padding:10px 12px;border-radius:10px;border:0;background:#111;color:#fff;cursor:pointer;font:inherit;font-weight:600}
+          #ac-cookie-banner a{color:#2563eb;text-decoration:underline}
+          #ac-cookie-banner .ac-cookie-link-short,
+          #ac-cookie-banner .ac-accept-short{display:none}
+          #ac-cookie-banner.in-funnel .ac-cookie-link-full,
+          #ac-cookie-banner.compact .ac-cookie-link-full,
+          #ac-cookie-banner.in-funnel .ac-accept-full,
+          #ac-cookie-banner.compact .ac-accept-full{display:none}
+          #ac-cookie-banner.in-funnel .ac-cookie-link-short,
+          #ac-cookie-banner.compact .ac-cookie-link-short,
+          #ac-cookie-banner.in-funnel .ac-accept-short,
+          #ac-cookie-banner.compact .ac-accept-short{display:inline}
+          #ac-cookie-slot{display:none}
+          #ac-cookie-banner.in-funnel,
+          #ac-cookie-banner.compact{max-width:none;margin:0;border:0;box-shadow:none;padding:14px 16px 12px;font-size:13px;line-height:1.45;color:#3f3f46;background:#fff}
+          #ac-cookie-banner.in-funnel{position:fixed;bottom:auto;border-radius:0;z-index:120}
+          #ac-cookie-banner.compact:not(.in-funnel){position:fixed;left:10px;right:10px;bottom:10px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:99999}
+          #ac-cookie-banner.in-funnel strong,
+          #ac-cookie-banner.compact strong{display:none}
+          #ac-cookie-banner.in-funnel .ac-cookie-full,
+          #ac-cookie-banner.compact .ac-cookie-full{display:none}
+          #ac-cookie-banner.in-funnel .ac-cookie-short,
+          #ac-cookie-banner.compact .ac-cookie-short{display:inline}
+          #ac-cookie-banner.in-funnel .ac-cookie-copy,
+          #ac-cookie-banner.compact .ac-cookie-copy{margin:0 0 10px}
+          #ac-cookie-banner.in-funnel button,
+          #ac-cookie-banner.compact button{min-height:44px;padding:10px 8px;font-size:14px;border-radius:10px}
+          @media (max-width:640px){
+            #ac-cookie-banner{left:10px;right:10px;bottom:10px}
+          }
+        </style>
+        <div id="ac-cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+          <strong>Cookies on Apex Cerebro</strong>
+          <p class="ac-cookie-copy">
+            <span class="ac-cookie-full">We count visits without cookies. With your permission, we’d also like to use Meta advertising cookies to measure our ads and show them to people who have visited our site. These stay off unless you accept. </span>
+            <span class="ac-cookie-short">With your permission, we use Meta cookies to measure our ads and show them to past visitors. Off unless you accept. </span>
+            <a class="ac-cookie-link-full" href="/privacy#cookies">Privacy and cookies policy</a>
+            <a class="ac-cookie-link-short" href="/privacy#cookies">Cookie policy</a>
+          </p>
+          <div class="ac-cookie-actions">
+            <button type="button" id="ac-accept"><span class="ac-accept-full">Accept advertising cookies</span><span class="ac-accept-short">Accept cookies</span></button>
+            <button type="button" id="ac-reject">Reject</button>
           </div>
         </div>
         <script>
@@ -89,8 +130,44 @@
             fbq('track', 'PageView');
           }
 
-          function show() { banner.hidden = false; }
-          function hide() { banner.hidden = true; }
+          function clearFunnelPad() {
+            var padded = document.querySelector('[data-testid="booking-funnel"]');
+            if (padded) padded.style.paddingTop = '';
+          }
+
+          function placeBanner() {
+            var compact = window.matchMedia('(max-width:640px)').matches;
+            banner.classList.toggle('compact', compact);
+            if (banner.parentNode !== document.body) document.body.appendChild(banner);
+            var funnel = document.querySelector('[data-testid="booking-funnel"]');
+            if (funnel && !banner.hidden) {
+              banner.classList.add('in-funnel');
+              var rect = funnel.getBoundingClientRect();
+              if (compact) {
+                banner.style.top = '0px';
+                banner.style.left = '0px';
+                banner.style.width = '100%';
+              } else {
+                banner.style.top = Math.max(0, rect.top) + 'px';
+                banner.style.left = Math.max(0, rect.left) + 'px';
+                banner.style.width = rect.width + 'px';
+              }
+              banner.style.right = 'auto';
+              banner.style.bottom = 'auto';
+              funnel.style.paddingTop = banner.offsetHeight + 'px';
+            } else {
+              banner.classList.remove('in-funnel');
+              banner.style.top = '';
+              banner.style.left = '';
+              banner.style.width = '';
+              banner.style.right = '';
+              banner.style.bottom = '';
+              clearFunnelPad();
+            }
+          }
+
+          function show() { banner.hidden = false; watchFunnel(); }
+          function hide() { banner.hidden = true; placeBanner(); }
 
           document.getElementById('ac-accept').addEventListener('click', function () {
             setConsent('granted'); hide(); loadMetaPixel();
@@ -104,6 +181,17 @@
             var t = e.target.closest && e.target.closest('[data-cookie-settings]');
             if (t) { e.preventDefault(); show(); }
           });
+
+          function watchFunnel() {
+            placeBanner();
+            if (!banner.hidden && document.querySelector('[data-testid="booking-funnel"]')) {
+              requestAnimationFrame(watchFunnel);
+            }
+          }
+          if (window.MutationObserver) {
+            new MutationObserver(watchFunnel).observe(document.body, { childList: true, subtree: true });
+          }
+          window.addEventListener('resize', placeBanner);
 
           var consent = getConsent();
           if (consent === 'granted') loadMetaPixel();
