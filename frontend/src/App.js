@@ -18,6 +18,7 @@ import VisitorTracker from './components/support/VisitorTracker';
 import MetaPixelTracker from './components/apex/MetaPixelTracker';
 import PageMeta from './components/apex/PageMeta';
 import NotFoundPage from './components/apex/NotFoundPage';
+import './site-changes.css';
 
 // The support portal is loaded on demand so it doesn't slow down the marketing pages.
 const SupportHome = lazy(() => import('./components/support/SupportHome'));

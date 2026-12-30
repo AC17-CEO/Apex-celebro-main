@@ -389,67 +389,18 @@ main:has(.w2b:not([hidden])) .closer{background:linear-gradient(#6ea6ff,#0014fd 
   --film-light-2:#D9DEED;
 }
 
-/* Pricing: stay dark, lift, illuminate. Never invert to white. */
+/* Pricing cards stay blue until hover or tap. */
 [data-page=pricing] .card.glass,
 [data-page=pricing] .plans>div{
   background:#010A81;
   color:#fff;
   border:1px solid #ffffff24;
 }
-[data-page=pricing] .card.glass.on,
-[data-page=pricing] .card.glass:hover,
-[data-page=pricing] .card.glass:has(:focus-visible),
-[data-page=pricing] .plans>div.on,
-[data-page=pricing] .plans>div:hover,
-[data-page=pricing] .plans>div:has(:focus-visible){
-  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0px),#6ea6ff40,#010A81 68%),#07158f;
-  border-color:#6EA6FF;
-  color:#fff;
-  transform:translateY(-6px);
-  box-shadow:0 18px 40px -18px #00063f,0 0 0 1px #6EA6FF;
-}
-[data-page=pricing] .card.glass.on p,
-[data-page=pricing] .card.glass:hover p,
-[data-page=pricing] .plans>div.on p,
-[data-page=pricing] .plans>div:hover p,
-[data-page=pricing] .card.glass.on .price,
-[data-page=pricing] .card.glass:hover .price,
-[data-page=pricing] .plans>div.on .price,
-[data-page=pricing] .plans>div:hover .price{
-  color:#fff;
-}
-[data-page=pricing] .card.glass.on p,
-[data-page=pricing] .card.glass:hover p,
-[data-page=pricing] .plans>div.on p,
-[data-page=pricing] .plans>div:hover p{color:#d6e2ff}
-[data-page=pricing] .plans .ret,
-[data-page=pricing] .plans>div.on .ret,
-[data-page=pricing] .plans>div:hover .ret{
+[data-page=pricing] .plans .ret{
   background:#0014FD;
   color:#fff;
 }
-[data-page=pricing] .plans .ret p,
-[data-page=pricing] .plans>div.on .ret p,
-[data-page=pricing] .plans>div:hover .ret p{color:#fff}
-[data-page=pricing] .card.glass.on ul,
-[data-page=pricing] .card.glass:hover ul,
-[data-page=pricing] .card.glass:has(:focus-visible) ul,
-[data-page=pricing] .plans>div.on ul,
-[data-page=pricing] .plans>div:hover ul,
-[data-page=pricing] .plans>div:has(:focus-visible) ul{
-  color:#fff;
-  border-color:#ffffff24;
-}
-[data-page=pricing] .card.glass.on .link,
-[data-page=pricing] .card.glass:hover .link,
-[data-page=pricing] .card.glass:has(:focus-visible) .link,
-[data-page=pricing] .plans>div.on .link,
-[data-page=pricing] .plans>div:hover .link,
-[data-page=pricing] .plans>div:has(:focus-visible) .link{color:#9cc3ff}
-[data-page=pricing] .card.glass.on li::before,
-[data-page=pricing] .card.glass:hover li::before,
-[data-page=pricing] .plans>div.on li::before,
-[data-page=pricing] .plans>div:hover li::before{border-color:#6EA6FF}
+[data-page=pricing] .plans .ret p{color:#fff}
 
 /* Services showcase stays navy. Only the film 6 panel uses the light film ground. */
 .ax .stage,
@@ -599,7 +550,6 @@ main:has(.w2b:not([hidden])) .closer{background:linear-gradient(#6ea6ff,#0014fd 
   margin:18px 18px 18px 0;
   aspect-ratio:1/1!important;
   height:auto!important;
-  border-radius:0;
   overflow:hidden;
   background:var(--film-navy);
 }
@@ -615,7 +565,6 @@ main:has(.w2b:not([hidden])) .closer{background:linear-gradient(#6ea6ff,#0014fd 
   margin:18px;
   aspect-ratio:1/1!important;
   height:auto!important;
-  border-radius:0;
   overflow:hidden!important;
   background:var(--film-navy);
 }
@@ -628,7 +577,6 @@ main:has(.w2b:not([hidden])) .closer{background:linear-gradient(#6ea6ff,#0014fd 
 .ax .view,
 .ax .view.film,
 .panel .film{
-  border-radius:0;
   overflow:hidden;
 }
 .hero .herofilm,

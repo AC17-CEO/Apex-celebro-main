@@ -226,14 +226,14 @@ const HomeInner = () => {
             if (d && e.target === railRef.current) { e.preventDefault(); toShot(shot + d); }
           }}>
             {SERVICES.map((s, i) => (
-              <div className={`shot${s.light ? ' light' : ''}`} key={s.slug}>
+              <div className="shot" key={s.slug}>
                 <div className="t">
                   <b>{s.name}</b>
                   <h3>{s.line}</h3>
                   <p>{s.desc}</p>
                   <Link className="link" to={`/services/${s.slug}`}>Learn more</Link>
                 </div>
-                <Film name={s.film} alt={`${s.name} film`} service light={s.light} />
+                <Film name={s.film} alt={`${s.name} film`} service />
               </div>
             ))}
           </div>

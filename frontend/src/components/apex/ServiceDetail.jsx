@@ -30,7 +30,7 @@ const ServiceDetail = () => {
   }, [id]);
 
   return (
-    <SitePage page={`service-${s.slug}`} lightNav closer closerHeading={s.ask} className="w2b">
+    <SitePage page={`service-${s.slug}`} closer closerHeading={s.ask} className="w2b">
       <article data-page="service" className="w2b" id="service">
         <section className="shero">
           <p className="n">{s.name}</p>
@@ -40,8 +40,8 @@ const ServiceDetail = () => {
             <Link className="btn" to="/contact">Book your consultation</Link>
             <Link className="link" to="/pricing">See pricing</Link>
           </div>
-          <div className={`panel${s.light ? ' light' : ''}`}>
-            <Film name={s.film} alt={`${s.name} film`} service light={s.light} />
+          <div className="panel">
+            <Film name={s.film} alt={`${s.name} film`} service />
           </div>
         </section>
         <section className="wrap"><p className="lit" style={{ marginTop: 0 }}>{s.intro}</p></section>

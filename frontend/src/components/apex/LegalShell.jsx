@@ -18,7 +18,7 @@ const LegalShell = ({ title, updated, children }) => {
 
   return (
     <div className="legal-page min-h-screen bg-white flex flex-col" style={{ fontFamily: 'Manrope, system-ui, sans-serif', color: '#010A81' }}>
-      <Navbar light />
+      <Navbar />
       <div className="wrap" style={{ maxWidth: 760, paddingTop: 120, paddingBottom: 64, flexGrow: 1 }}>
         <h1>{title}</h1>
         <p className="lead">Last updated: {updated}</p>
