@@ -78,7 +78,7 @@ const onKey=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key
 tabs.addEventListener('keydown',onKey);
 
 function ui(){pp.innerHTML=svg(paused?I.play:I.pause);pp.setAttribute('aria-label',paused?'Play':'Pause')}
-const onPause=()=>{paused=!paused;if(film)paused?vid.pause():vid.play().catch(()=>{});ui()};
+const onPause=()=>{paused=!paused;if(paused)vid.pause();else if(cur)vid.play().catch(()=>{});ui()};
 pp.addEventListener('click',onPause);
 ui();
 const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen){vid.pause();cancelAnimationFrame(raf);raf=0}else{if(film&&!paused)vid.play().catch(()=>{});if(!film)wake()}},{threshold:.15});
