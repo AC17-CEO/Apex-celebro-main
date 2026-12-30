@@ -1,0 +1,37 @@
+/* ===== version 7: brand logo, one blue bar on every page, one-colour pixels on the opposite colour, rounded films ===== */
+.logo{gap:0;letter-spacing:0;flex:none}.logo img{display:block!important;margin:0;width:190px;height:auto;aspect-ratio:1000/126}
+#nav,#nav.light:not(.open),#nav.clear:not(.open){color:#fff}
+#nav::before,#nav.light:not(.open)::before,#nav.clear:not(.open)::before{background:#0014fd;opacity:1;-webkit-backdrop-filter:none;backdrop-filter:none}
+#nav .btn,#nav.light:not(.open) .btn{background:#fff;color:#010a81}#nav #menu i,#nav.light:not(.open) #menu i{background:#fff}
+@media(max-width:1080px){.logo img{width:164px}}
+@media(max-width:520px){.logo img{width:clamp(96px,100vw - 252px,150px)}.bar{gap:8px}.bar .btn{flex:none;white-space:nowrap;font-size:12.5px;padding:0 11px}}
+:root{--round:clamp(28px,3.4vw,48px)}
+.w2b .ax .stage,.w2b .ax .stage[data-s="6"]{background:#010a81;border-radius:clamp(30px,3.6vw,48px);--t:#fff;--d:#eaf1ff;--dim:#b6c9ff}.ax .stage::after{display:none}
+.w2b .ax .stage .go .btn{background:#fff;color:#010a81}
+.ax .view,.ax .view.film{overflow:hidden;border-radius:var(--round);margin:clamp(12px,1.6vw,22px);background:#0014fd;isolation:isolate;transform:translateZ(0)}
+.ax .view>video{-webkit-mask:none;mask:none;object-fit:cover;border-radius:var(--round)}
+.ax .ctl{right:16px;bottom:16px}.ax .ctl button{background:#010a81b3;color:#fff}
+.shot,.shot.light{background:#0014fd;color:#fff}.shot p,.shot.light p{color:#eaf1ff}.shot .t b,.shot.light .t b{color:#cfe0ff}.shot .link,.shot.light .link{color:#fff}
+.shot:nth-child(even){background:#fff;color:#010a81;border:1px solid #010a811f}.shot:nth-child(even) p{color:#3a468c}.shot:nth-child(even) .t b,.shot:nth-child(even) .link{color:#0014fd}
+.shot .film,.panel .film{border-radius:var(--round);overflow:hidden!important;background:#010a81;isolation:isolate}.shot .film>img,.shot .film>video,.panel .film>img,.panel .film>video{-webkit-mask:none!important;mask:none!important}
+.shot .film{margin:clamp(12px,1.6vw,22px)!important;width:auto!important;align-self:center!important}
+.panel,.panel.light{background:#0014fd;padding:clamp(12px,2vw,28px);border-radius:clamp(36px,4vw,56px)}
+@media(max-width:760px){
+ :root{--round:34px}
+ .w2b .ax .stage,.w2b .ax .stage[data-s="6"]{border-radius:46px}
+ .ax .tabs button{border-radius:18px;background:#ffffff1f;color:#fff}.ax .tabs button.on{background:#ffffff3d}.ax .tabs button[aria-selected=true]{background:#fff;color:#010a81}
+}
+
+/* --- live site only: beats the square-corner and stay-blue rules that were added after launch --- */
+.w2b .ax .stage .view,.w2b .ax .stage .view.film,.w2b .ax .stage[data-s="6"] .view{border-radius:var(--round)!important;margin:clamp(12px,1.6vw,22px)!important;width:auto!important;max-width:none!important;background:#0014fd!important}
+.w2b .ax .stage .view>video{object-fit:cover!important}
+.shot .film.svc,.panel .film.svc,.shot .film,.panel .film{border-radius:var(--round)!important;background:#010a81!important}
+/* pricing: the card turns white with navy writing under the cursor, or when tapped on a phone */
+[data-page=pricing] .card.glass:hover,[data-page=pricing] .card.glass.on,[data-page=pricing] .card.glass:has(:focus-visible),[data-page=pricing] .plans>div:hover,[data-page=pricing] .plans>div.on,[data-page=pricing] .plans>div:has(:focus-visible){background:radial-gradient(340px circle at var(--mx,50%) var(--my,0px),#cfe0ff,#fff0 70%),#fff!important;border-color:#fff!important;color:#010a81!important;box-shadow:0 22px 50px -18px #00063f!important;transform:translateY(-6px)}
+[data-page=pricing] .card.glass:hover p,[data-page=pricing] .card.glass.on p,[data-page=pricing] .card.glass:has(:focus-visible) p,[data-page=pricing] .plans>div:hover p,[data-page=pricing] .plans>div.on p,[data-page=pricing] .plans>div:has(:focus-visible) p{color:#46518f!important}
+[data-page=pricing] .card.glass:hover .price,[data-page=pricing] .card.glass.on .price,[data-page=pricing] .card.glass:has(:focus-visible) .price,[data-page=pricing] .plans>div:hover .price,[data-page=pricing] .plans>div.on .price,[data-page=pricing] .plans>div:has(:focus-visible) .price,[data-page=pricing] .card.glass:hover h3,[data-page=pricing] .card.glass.on h3,[data-page=pricing] .card.glass:has(:focus-visible) h3,[data-page=pricing] .plans>div:hover h3,[data-page=pricing] .plans>div.on h3,[data-page=pricing] .plans>div:has(:focus-visible) h3,[data-page=pricing] .card.glass:hover .top b,[data-page=pricing] .card.glass.on .top b,[data-page=pricing] .card.glass:has(:focus-visible) .top b,[data-page=pricing] .plans>div:hover .top b,[data-page=pricing] .plans>div.on .top b,[data-page=pricing] .plans>div:has(:focus-visible) .top b{color:#010a81!important}
+[data-page=pricing] .card.glass:hover ul,[data-page=pricing] .card.glass.on ul,[data-page=pricing] .card.glass:has(:focus-visible) ul,[data-page=pricing] .plans>div:hover ul,[data-page=pricing] .plans>div.on ul,[data-page=pricing] .plans>div:has(:focus-visible) ul{color:#010a81!important;border-color:#010a8124!important}
+[data-page=pricing] .card.glass:hover li::before,[data-page=pricing] .card.glass.on li::before,[data-page=pricing] .card.glass:has(:focus-visible) li::before,[data-page=pricing] .plans>div:hover li::before,[data-page=pricing] .plans>div.on li::before,[data-page=pricing] .plans>div:has(:focus-visible) li::before{border-color:#0014fd!important}
+[data-page=pricing] .card.glass:hover .link,[data-page=pricing] .card.glass.on .link,[data-page=pricing] .card.glass:has(:focus-visible) .link,[data-page=pricing] .plans>div:hover .link,[data-page=pricing] .plans>div.on .link,[data-page=pricing] .plans>div:has(:focus-visible) .link{color:#0014fd!important}
+[data-page=pricing] .card.glass:hover .ret,[data-page=pricing] .card.glass.on .ret,[data-page=pricing] .card.glass:has(:focus-visible) .ret,[data-page=pricing] .plans>div:hover .ret,[data-page=pricing] .plans>div.on .ret,[data-page=pricing] .plans>div:has(:focus-visible) .ret{background:#dce8ff!important;color:#010a81!important}
+[data-page=pricing] .card.glass:hover .ret p,[data-page=pricing] .card.glass.on .ret p,[data-page=pricing] .card.glass:has(:focus-visible) .ret p,[data-page=pricing] .plans>div:hover .ret p,[data-page=pricing] .plans>div.on .ret p,[data-page=pricing] .plans>div:has(:focus-visible) .ret p{color:#010a81!important}

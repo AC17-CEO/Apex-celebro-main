@@ -2,18 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SERVICES } from './designData';
 
-const Navbar = ({ light = false }) => {
+const Navbar = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
-  const [clear, setClear] = useState(true);
   const timer = useRef(null);
-
-  useEffect(() => {
-    const onScroll = () => setClear(window.scrollY < 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -42,7 +34,7 @@ const Navbar = ({ light = false }) => {
       <a className="skip" href="#main">Apex Cerebro home</a>
       <header
         id="nav"
-        className={`${open ? 'open' : ''} ${light ? 'light' : ''} ${clear ? 'clear' : ''}`.trim()}
+        className={open ? 'open' : ''}
         onPointerLeave={(e) => {
           if (e.pointerType === 'mouse') timer.current = setTimeout(() => fly(false), 180);
         }}
@@ -52,9 +44,7 @@ const Navbar = ({ light = false }) => {
       >
         <div className="bar">
           <Link className="logo" to="/" aria-label="Apex Cerebro home" data-testid="brand-logo">
-            <img className="m1" src="/img/mark-white.png" alt="" width="34" height="21" />
-            <img className="m2" src="/img/mark-navy.png" alt="" width="34" height="21" />
-            <span className="words"><b>APEX</b> CEREBRO</span>
+            <img src="/img/logo-white.svg" alt="" width="190" height="24" />
           </Link>
           <nav aria-label="Main">
             <button

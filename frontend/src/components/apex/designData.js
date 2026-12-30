@@ -93,7 +93,7 @@ export const SERVICES = [
     out: 'All your tools working together as one.',
     ask: 'Ready to connect your tools?',
     film: '6',
-    light: true,
+    light: false,
   },
 ];
 

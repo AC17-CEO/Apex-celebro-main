@@ -4,7 +4,7 @@ import Footer from './Footer';
 import Closer from './Closer';
 import { BookingProvider } from './BookingContext';
 
-const SitePage = ({ children, lightNav = false, closer, closerHeading, page, className = '' }) => {
+const SitePage = ({ children, closer, closerHeading, page, className = '' }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [page]);
@@ -12,7 +12,7 @@ const SitePage = ({ children, lightNav = false, closer, closerHeading, page, cla
   return (
     <BookingProvider>
       <div className={className} data-page={page}>
-        <Navbar light={lightNav} />
+        <Navbar />
         <main id="main">{children}</main>
         {closer ? <Closer heading={closerHeading} /> : null}
         <Footer />

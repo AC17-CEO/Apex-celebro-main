@@ -5,7 +5,7 @@ import ServicesShowcase from './ServicesShowcase';
 import { SERVICES } from './designData';
 
 const ServicesPage = () => (
-  <SitePage page="services" lightNav closer className="w2b">
+  <SitePage page="services" closer className="w2b">
     <article data-page="services" className="w2b">
       <section className="hero navy sub0">
         <h1>Six ways we take work off your plate.</h1>
